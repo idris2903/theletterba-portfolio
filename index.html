@@ -1,1053 +1,2216 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Letter BA — Brand Identity Case Study | Idrish Bhatia</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Letter BA — Brand Identity Case Study | Idrish Bhatia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* =========================================================
+     DESIGN TOKENS — THE LETTER BA
+     Warm botanical sand plaster, cotton ivory, terracotta & espresso
+     ========================================================= */
+  :root {
+    --sand: #A78762;
+    --sand-deep: #987A56;
+    --sand-light: #B2926D;
+    --sand-hi: #C8AB84;
+    --sand-sh: #74583B;
+    --cream: #F8E8D2;
+    --ivory: #FAF6F3;
+    --ivory-warm: #F4EFEA;
+    --terracotta: #8C5E3C;
+    --espresso: #2A221C;
+    --espresso-dark: #1B1511;
+    --muted: #6E6257;
+    --rule: rgba(42, 34, 28, 0.12);
+    --rule-light: rgba(248, 232, 210, 0.22);
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            sand: '#A78762',
-            sandShadow: '#987A56',
-            sandLight: '#B2926D',
-            ivory: '#FAF6F3',
-            paper: '#F4ECE4',
-            creamMark: '#F8E8D2',
-            terracotta: '#8C5E3C',
-            espresso: '#2A221C',
-            charcoal: '#17120E',
-          },
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
-            mono: ['"IBM Plex Mono"', 'monospace'],
-          },
-        },
-      },
-    };
-  </script>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
-    rel="stylesheet"
-  />
+  html {
+    scroll-behavior: smooth;
+    background: #14100D;
+  }
 
-  <style>
-    :root {
-      --sand: #A78762;
-      --sand-shadow: #987A56;
-      --sand-light: #B2926D;
-      --ivory: #FAF6F3;
-      --paper: #F4ECE4;
-      --cream: #F8E8D2;
-      --terracotta: #8C5E3C;
-      --espresso: #2A221C;
-      --charcoal: #17120E;
-      --sun-overlay: linear-gradient(135deg, rgba(248, 232, 210, 0.14) 0%, transparent 48%, rgba(42, 34, 28, 0.18) 100%);
-    }
+  body {
+    font-family: var(--font-sans);
+    color: var(--espresso);
+    background: #14100D;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
 
-    html {
-      scroll-behavior: smooth;
-      background-color: #E7DFD6;
-      color: var(--espresso);
-    }
+  /* Main 1400px Behance canvas */
+  .canvas {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: var(--ivory);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+    position: relative;
+  }
 
-    body {
-      font-family: 'DM Sans', system-ui, sans-serif;
-      background-color: #E7DFD6;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
+  /* =========================================================
+     FLOATING STUDIO BAR
+     ========================================================= */
+  .studio-bar {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px 6px 14px;
+    background: rgba(27, 21, 17, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(248, 232, 210, 0.14);
+    border-radius: 999px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .studio-bar::-webkit-scrollbar { display: none; }
 
-    /* Seamless 1400px Behance vertical stack */
-    .behance-stack {
-      max-width: 1400px;
-      width: 100%;
-      margin: 0 auto;
-      background-color: var(--ivory);
-      box-shadow: 0 36px 120px rgba(23, 18, 14, 0.22);
-    }
+  .studio-brand {
+    font-family: var(--font-serif);
+    color: var(--cream);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding-right: 10px;
+    margin-right: 4px;
+    border-right: 1px solid rgba(248, 232, 210, 0.16);
+    white-space: nowrap;
+  }
 
-    /* Fine sand stucco plaster grain */
-    .stucco-grain {
-      position: relative;
-    }
-    .stucco-grain::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.055;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-size: 200px 200px;
-      z-index: 1;
-    }
-    .stucco-grain > * {
-      position: relative;
-      z-index: 2;
-    }
+  .studio-nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
 
-    /* Botanical Sand Plaster Surface (supports live Logo.jpg upload swap) */
-    .plaster-surface {
-      background-color: var(--sand);
-      background-size: cover;
-      background-position: center;
-      position: relative;
-    }
-    .plaster-sun {
-      background-image: var(--sun-overlay);
-      transition: background-image 0.45s ease;
-    }
+  .studio-nav a {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(248, 232, 210, 0.72);
+    text-decoration: none;
+    padding: 7px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+  .studio-nav a:hover {
+    color: var(--cream);
+    background: rgba(248, 232, 210, 0.1);
+  }
 
-    /* Drafting Grid */
-    .drafting-bg {
-      background-color: #FFFFFF;
-      background-image:
-        linear-gradient(to right, rgba(167, 135, 98, 0.12) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(167, 135, 98, 0.12) 1px, transparent 1px),
-        linear-gradient(to right, rgba(167, 135, 98, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(167, 135, 98, 0.05) 1px, transparent 1px);
-      background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
-    }
+  .export-btn {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--cream);
+    color: var(--espresso-dark);
+    border: none;
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 500;
+    white-space: nowrap;
+    margin-left: 6px;
+    transition: transform 0.15s ease, opacity 0.2s ease;
+  }
+  .export-btn:hover { opacity: 0.9; transform: translateY(-1px); }
 
-    /* Booklet spine crease */
-    .spine-crease {
-      background: linear-gradient(
-        90deg,
-        rgba(42, 34, 28, 0) 45%,
-        rgba(42, 34, 28, 0.08) 49.2%,
-        rgba(42, 34, 28, 0.22) 50%,
-        rgba(42, 34, 28, 0.08) 50.8%,
-        rgba(42, 34, 28, 0) 55%
-      );
-    }
+  /* Floating exit button when Clean Export Mode is active */
+  .exit-export {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 99;
+    display: none;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: rgba(27, 21, 17, 0.85);
+    color: var(--cream);
+    border: 1px solid rgba(248, 232, 210, 0.2);
+    padding: 9px 15px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
 
-    /* Clean Export Mode */
-    body.clean-export { background-color: var(--sand); }
-    body.clean-export .behance-stack { box-shadow: none; }
-    body.clean-export #studio-nav,
-    body.clean-export #scroll-track,
-    body.clean-export .hide-in-export {
-      display: none !important;
-    }
-    #exit-export-btn { display: none; }
-    body.clean-export #exit-export-btn { display: inline-flex; }
+  body.export-mode .studio-bar,
+  body.export-mode .ui-control,
+  body.export-mode .hero-toggle,
+  body.export-mode .grid-controls,
+  body.export-mode .fusion-control,
+  body.export-mode .app-tabs,
+  body.export-mode .sourcing-editor,
+  body.export-mode .copy-hint {
+    display: none !important;
+  }
+  body.export-mode .exit-export { display: inline-flex; }
 
-    /* Tactile slider */
-    input[type="range"].sand-range {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 1px;
-      background: rgba(140, 94, 60, 0.45);
-      outline: none;
+  /* =========================================================
+     SHARED EMBOSSED SAND PLASTER SURFACE
+     ========================================================= */
+  .plaster-surface {
+    position: relative;
+    background-color: var(--sand);
+    background-image:
+      radial-gradient(ellipse 68% 62% at 50% 48%, rgba(200, 171, 132, 0.32) 0%, rgba(167, 135, 98, 0.1) 58%, rgba(120, 92, 62, 0.28) 100%);
+    overflow: hidden;
+  }
+
+  .plaster-surface::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+    background-size: 240px 240px;
+    mix-blend-mode: multiply;
+    opacity: 0.72;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Sunlit Wall Mockup lighting variant */
+  .plaster-surface.sunlit-mode {
+    background-image:
+      linear-gradient(125deg, rgba(255, 240, 214, 0.36) 0%, rgba(167, 135, 98, 0.05) 45%, rgba(92, 68, 42, 0.42) 100%),
+      radial-gradient(ellipse 55% 60% at 30% 25%, rgba(255, 244, 224, 0.35) 0%, transparent 70%);
+  }
+
+  .plaster-surface.sunlit-mode::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(118deg,
+      rgba(42, 30, 18, 0.22) 0%,
+      rgba(42, 30, 18, 0.22) 18%,
+      transparent 18.5%,
+      transparent 34%,
+      rgba(255, 244, 222, 0.14) 34.5%,
+      rgba(255, 244, 222, 0.14) 60%,
+      rgba(42, 30, 18, 0.16) 60.5%,
+      rgba(42, 30, 18, 0.16) 100%
+    );
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .emboss-svg-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .plaster-content {
+    position: relative;
+    z-index: 4;
+  }
+
+  /* Eyebrow & Typography helpers */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.65;
+  }
+
+  .board {
+    position: relative;
+    width: 100%;
+  }
+
+  /* =========================================================
+     ARTBOARD 01 — HERO COVER
+     ========================================================= */
+  .hero {
+    min-height: 920px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px 64px 52px;
+    color: var(--cream);
+  }
+
+  .hero-top, .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(248, 232, 210, 0.85);
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .hero-center {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 16px;
+  }
+
+  .hero-mark {
+    width: clamp(180px, 21vw, 275px);
+    height: auto;
+    color: var(--cream);
+    filter: drop-shadow(0 10px 24px rgba(58, 42, 26, 0.24));
+    margin-bottom: 34px;
+  }
+
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(28px, 3.6vw, 46px);
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    text-indent: 0.26em;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+
+  .hero-sub {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: rgba(248, 232, 210, 0.86);
+  }
+
+  .hero-toggle {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(27, 21, 17, 0.34);
+    border: 1px solid rgba(248, 232, 210, 0.26);
+    backdrop-filter: blur(8px);
+    gap: 4px;
+  }
+
+  .hero-toggle button {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: rgba(248, 232, 210, 0.8);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .hero-toggle button.active {
+    background: var(--cream);
+    color: var(--espresso-dark);
+    font-weight: 500;
+  }
+
+  /* =========================================================
+     ARTBOARD 02 — PROJECT OVERVIEW / NARRATIVE
+     ========================================================= */
+  .overview {
+    background: var(--ivory);
+    padding: 116px 84px 96px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 72px;
+    align-items: start;
+    margin-top: 28px;
+  }
+
+  .overview-heading {
+    font-family: var(--font-serif);
+    font-size: clamp(42px, 4.8vw, 66px);
+    line-height: 1.04;
+    font-weight: 400;
+    color: var(--espresso);
+    letter-spacing: -0.01em;
+  }
+  .overview-heading em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+
+  .narrative-col {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .narrative-block h3 {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--espresso);
+    margin-bottom: 10px;
+  }
+
+  .narrative-block p {
+    font-size: 16px;
+    line-height: 1.72;
+    color: #463B32;
+  }
+
+  .meta-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    margin-top: 72px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .meta-item .label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .meta-item .value {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    color: var(--espresso);
+    font-weight: 500;
+  }
+
+  /* =========================================================
+     ARTBOARD 03 — PULL QUOTE STATEMENT
+     ========================================================= */
+  .quote-board {
+    background: var(--ivory-warm);
+    padding: 110px 84px;
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    align-items: center;
+    gap: 64px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .quote-text {
+    font-family: var(--font-serif);
+    font-size: clamp(46px, 5.6vw, 82px);
+    line-height: 1.02;
+    font-weight: 400;
+    color: var(--espresso);
+    letter-spacing: -0.015em;
+  }
+  .quote-text .dot {
+    color: var(--terracotta);
+  }
+
+  .quote-mark-wrap {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .quote-mark {
+    width: clamp(160px, 18vw, 240px);
+    color: var(--espresso);
+  }
+
+  /* =========================================================
+     ARTBOARD 04 — ORIGIN TRIPTYCH & INTERACTIVE NUQTA FUSION LAB
+     ========================================================= */
+  .origin-board {
+    background: var(--ivory);
+    padding: 112px 84px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(36px, 3.8vw, 52px);
+    font-weight: 400;
+    color: var(--espresso);
+    line-height: 1.08;
+    margin-top: 12px;
+  }
+
+  .section-desc {
+    max-width: 440px;
+    font-size: 15px;
+    line-height: 1.66;
+    color: var(--muted);
+  }
+
+  .triptych {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .tile {
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 26px;
+    color: var(--cream);
+    box-shadow: 0 18px 42px rgba(42, 34, 28, 0.08);
+  }
+
+  .tile-top {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(248, 232, 210, 0.88);
+  }
+
+  .tile-body {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tile-caption {
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(248, 232, 210, 0.88);
+    text-align: center;
+  }
+
+  /* Nuqta Fusion Lab */
+  .fusion-lab {
+    margin-top: 40px;
+    padding: 36px 40px;
+    background: var(--ivory-warm);
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+  }
+
+  .fusion-stage {
+    position: relative;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .fusion-ba, .fusion-b {
+    position: absolute;
+    transition: opacity 0.2s linear, transform 0.2s linear;
+    color: var(--espresso);
+  }
+
+  .fusion-dot {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: var(--terracotta);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 6px 18px rgba(140, 94, 60, 0.35);
+    will-change: transform, border-radius;
+  }
+
+  .fusion-control {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .fusion-control input[type="range"] {
+    flex: 1;
+    accent-color: var(--terracotta);
+    cursor: pointer;
+    height: 4px;
+  }
+
+  /* =========================================================
+     ARTBOARD 05 — GEOMETRIC CONSTRUCTION GRID
+     ========================================================= */
+  .grid-board {
+    background: var(--ivory-warm);
+    padding: 112px 84px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .grid-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pill-btn {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(42, 34, 28, 0.2);
+    background: transparent;
+    color: var(--espresso);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .pill-btn.active {
+    background: var(--espresso);
+    color: var(--cream);
+    border-color: var(--espresso);
+  }
+
+  .drafting-canvas {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 18px 46px rgba(42, 34, 28, 0.05);
+  }
+
+  .drafting-canvas svg {
+    width: 100%;
+    height: 100%;
+    max-width: 780px;
+  }
+
+  .drafting-canvas.hide-grid .layer-grid { opacity: 0; }
+  .drafting-canvas.hide-arcs .layer-arcs { opacity: 0; }
+  .drafting-canvas.hide-measures .layer-measures { opacity: 0; }
+  .layer-grid, .layer-arcs, .layer-measures { transition: opacity 0.25s ease; }
+
+  /* =========================================================
+     ARTBOARD 06 — MATERIAL & COLOUR SYSTEM
+     ========================================================= */
+  .material-board {
+    background: var(--ivory);
+    padding: 112px 84px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .swatch {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    background: #FFFFFF;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    text-align: left;
+  }
+  .swatch:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(42, 34, 28, 0.08);
+  }
+  .swatch-color {
+    height: 116px;
+    width: 100%;
+    position: relative;
+  }
+  .swatch-info {
+    padding: 14px;
+  }
+  .swatch-name {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--espresso);
+    margin-bottom: 4px;
+  }
+  .swatch-hex {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+  .copy-hint {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--terracotta);
+    margin-top: 6px;
+    display: block;
+  }
+
+  .specimen-row {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 28px;
+  }
+
+  .surface-specimen {
+    min-height: 300px;
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--cream);
+  }
+
+  .type-specimen {
+    background: var(--ivory-warm);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    padding: 34px 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 22px;
+  }
+
+  .type-row {
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .type-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .type-meta {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  /* =========================================================
+     ARTBOARD 07 — FULL-BLEED EMBOSSED RELIEF INTERLUDE
+     ========================================================= */
+  .interlude {
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 96px 64px;
+    color: var(--cream);
+  }
+
+  .interlude h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(38px, 4.8vw, 68px);
+    font-weight: 400;
+    line-height: 1.08;
+    max-width: 820px;
+    text-shadow: 0 4px 20px rgba(58, 42, 26, 0.25);
+  }
+  .interlude h2 em {
+    font-style: italic;
+  }
+  .interlude p {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 22px;
+    color: rgba(248, 232, 210, 0.88);
+  }
+
+  /* =========================================================
+     ARTBOARD 08 — PRINT & TACTILE APPLICATIONS
+     ========================================================= */
+  .print-board {
+    background: var(--ivory);
+    padding: 112px 84px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .app-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+
+  .app-panel {
+    display: none;
+  }
+  .app-panel.active {
+    display: block;
+  }
+
+  /* Styling Booklet mockup */
+  .booklet-stage {
+    background: linear-gradient(135deg, #E8DFD4 0%, #D9CEC0 100%);
+    border-radius: 18px;
+    padding: 72px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .booklet-spread {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 780px;
+    aspect-ratio: 16 / 10;
+    background: #FFFDF9;
+    border-radius: 6px;
+    box-shadow: 0 28px 64px rgba(42, 34, 28, 0.22);
+    position: relative;
+    overflow: hidden;
+  }
+  .booklet-spread::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0; left: 50%;
+    width: 28px;
+    transform: translateX(-50%);
+    background: linear-gradient(to right, rgba(0,0,0,0.06), rgba(0,0,0,0.01) 50%, rgba(0,0,0,0.08));
+    pointer-events: none;
+  }
+
+  .booklet-page {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .booklet-left {
+    align-items: center;
+    justify-content: center;
+    background: #FBF7F2;
+  }
+
+  /* Visiting Cards mockup */
+  .cards-stage {
+    background: #EDE6DD;
+    border-radius: 18px;
+    padding: 68px 48px;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .vc {
+    width: 390px;
+    max-width: 100%;
+    aspect-ratio: 1.75 / 1;
+    border-radius: 10px;
+    box-shadow: 0 24px 48px rgba(42, 34, 28, 0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .vc-front {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cream);
+  }
+
+  .vc-back {
+    background: var(--ivory);
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--espresso);
+    border: 1px solid rgba(42, 34, 28, 0.08);
+  }
+
+  /* Live Sourcing Card */
+  .sourcing-wrap {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 32px;
+    align-items: center;
+    background: var(--ivory-warm);
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    padding: 48px;
+  }
+
+  .sourcing-card {
+    background: #FFFDF9;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 42px;
+    box-shadow: 0 18px 42px rgba(42, 34, 28, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .sourcing-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sourcing-editor label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sourcing-editor input, .sourcing-editor textarea {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(42, 34, 28, 0.16);
+    background: #FFFFFF;
+    color: var(--espresso);
+  }
+
+  /* Proposal Folder */
+  .folder-stage {
+    background: #EAE2D8;
+    border-radius: 18px;
+    padding: 64px 48px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .folder {
+    width: 100%;
+    max-width: 680px;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    box-shadow: 0 28px 64px rgba(42, 34, 28, 0.25);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px;
+    color: var(--cream);
+  }
+
+  /* =========================================================
+     ARTBOARD 09 — DIGITAL IDENTITY (@_theletter_ba)
+     CLEAN iPHONE 16 PRO MOCKUP — NO FOLLOWERS / NO POST COUNTS
+     ========================================================= */
+  .digital-board {
+    background: var(--espresso-dark);
+    color: var(--cream);
+    padding: 112px 84px;
+  }
+
+  .digital-grid {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 88px;
+    align-items: center;
+  }
+
+  /* iPhone 16 Pro Frame */
+  .iphone {
+    width: 372px;
+    max-width: 100%;
+    margin: 0 auto;
+    background: #0F0D0B;
+    border-radius: 52px;
+    padding: 12px;
+    box-shadow:
+      0 0 0 2px #3A312A,
+      0 32px 80px rgba(0, 0, 0, 0.65);
+    position: relative;
+  }
+
+  .iphone-screen {
+    background: #FFFFFF;
+    color: #1A1A1A;
+    border-radius: 41px;
+    overflow: hidden;
+    font-family: var(--font-sans);
+  }
+
+  .ios-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 24px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #111;
+    position: relative;
+  }
+  .dynamic-island {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96px;
+    height: 26px;
+    background: #0F0D0B;
+    border-radius: 999px;
+  }
+
+  .ig-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 18px 12px;
+    font-weight: 700;
+    font-size: 15px;
+    color: #111;
+  }
+
+  /* Clean top profile row: avatar left, name / handle / tagline right — NO counts */
+  .ig-profile-clean {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 6px 18px 16px;
+  }
+
+  .ig-avatar {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cream);
+    box-shadow: inset 0 0 0 2px rgba(248, 232, 210, 0.35), 0 6px 16px rgba(42, 34, 28, 0.16);
+  }
+
+  .ig-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .ig-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #171412;
+  }
+  .ig-handle {
+    font-size: 13px;
+    color: #77716B;
+  }
+  .ig-tagline {
+    font-size: 13px;
+    color: #3B3530;
+    margin-top: 3px;
+  }
+
+  .ig-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 0 18px 16px;
+  }
+  .ig-btn {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid #E5DFD8;
+    background: #F4F1ED;
+    color: #1E1A16;
+    cursor: pointer;
+    text-align: center;
+  }
+  .ig-btn.primary {
+    background: #2A221C;
+    color: #FAF6F3;
+    border-color: #2A221C;
+  }
+
+  .ig-highlights {
+    display: flex;
+    gap: 12px;
+    padding: 4px 18px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .ig-highlights::-webkit-scrollbar { display: none; }
+
+  .hl-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .hl-ring {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    padding: 2px;
+    border: 1px solid #D8D1C8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hl-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    background: #EAE2D7;
+    color: #2A221C;
+  }
+  .hl-label {
+    font-size: 10.5px;
+    color: #3B3530;
+    max-width: 58px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ig-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid #EEEAE5;
+    border-bottom: 1px solid #EEEAE5;
+  }
+  .ig-tab {
+    padding: 10px;
+    text-align: center;
+    font-size: 15px;
+    color: #9A938C;
+    border-bottom: 2px solid transparent;
+  }
+  .ig-tab.active {
+    color: #171412;
+    border-bottom-color: #171412;
+  }
+
+  .ig-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: #FFFFFF;
+    padding-bottom: 12px;
+  }
+
+  .ig-post {
+    aspect-ratio: 4 / 5;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ig-post:hover { opacity: 0.9; }
+  .ig-post-label {
+    font-family: var(--font-serif);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: #FAF6F3;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    padding: 6px;
+    text-align: center;
+  }
+  .reel-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    font-size: 10px;
+    color: #FFF;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Right Editorial Specs */
+  .digital-copy .eyebrow { color: var(--sand-hi); }
+  .digital-copy h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(38px, 4.2vw, 56px);
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1.06;
+    margin: 16px 0 20px;
+  }
+  .digital-copy h2 em { font-style: italic; color: var(--sand-hi); }
+  .digital-copy p {
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: rgba(248, 232, 210, 0.78);
+    max-width: 520px;
+    margin-bottom: 36px;
+  }
+
+  .spec-list {
+    border-top: 1px solid var(--rule-light);
+  }
+  .spec-row {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule-light);
+    font-size: 14.5px;
+  }
+  .spec-row .k {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sand-hi);
+  }
+  .spec-row .v {
+    color: rgba(248, 232, 210, 0.9);
+    line-height: 1.55;
+  }
+
+  /* =========================================================
+     ARTBOARD 10 — IDENTITY GUIDELINES & LOCKUPS
+     ========================================================= */
+  .rules-board {
+    background: var(--ivory);
+    padding: 112px 84px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .lockup-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .lockup-card {
+    border-radius: 16px;
+    padding: 32px;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid var(--rule);
+  }
+  .lockup-card.light { background: var(--ivory-warm); color: var(--espresso); }
+  .lockup-card.dark { background: var(--espresso-dark); color: var(--cream); border-color: transparent; }
+
+  .lockup-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .lockup-label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.72;
+  }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    padding-top: 36px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .rule-item .num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--terracotta);
+    margin-bottom: 10px;
+  }
+  .rule-item h3 {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--espresso);
+    margin-bottom: 8px;
+  }
+  .rule-item p {
+    font-size: 14.5px;
+    line-height: 1.64;
+    color: var(--muted);
+  }
+
+  /* =========================================================
+     ARTBOARD 11 — FINALE COLOPHON
+     ========================================================= */
+  .finale {
+    min-height: 620px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    padding: 96px 64px 48px;
+    color: var(--cream);
+  }
+
+  .finale-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+  }
+
+  .finale h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(34px, 4vw, 54px);
+    font-weight: 400;
+    color: var(--cream);
+  }
+
+  .colophon-strip {
+    width: 100%;
+    padding-top: 28px;
+    border-top: 1px solid rgba(248, 232, 210, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(248, 232, 210, 0.9);
+  }
+
+  /* Lightbox Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 11, 8, 0.82);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 120;
+    padding: 24px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--ivory);
+    color: var(--espresso);
+    border-radius: 18px;
+    max-width: 480px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
+  }
+  .modal-art {
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cream);
+    font-family: var(--font-serif);
+    font-size: 32px;
+  }
+  .modal-body {
+    padding: 24px 28px 28px;
+  }
+  .modal-body h3 {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    margin-bottom: 8px;
+  }
+  .modal-body p {
+    font-size: 14.5px;
+    line-height: 1.62;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--espresso-dark);
+    color: var(--cream);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 150;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .overview, .quote-board, .origin-board, .grid-board, .material-board, .print-board, .digital-board, .rules-board {
+      padding: 76px 36px;
     }
-    input[type="range"].sand-range::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 14px;
-      height: 14px;
-      border-radius: 9999px;
-      background: #8C5E3C;
-      border: 2px solid #FAF6F3;
-      box-shadow: 0 2px 6px rgba(23, 18, 14, 0.3);
-      cursor: pointer;
+    .overview-grid, .quote-board, .specimen-row, .digital-grid, .sourcing-wrap {
+      grid-template-columns: 1fr;
     }
-    input[type="range"].sand-range::-moz-range-thumb {
-      width: 14px;
-      height: 14px;
-      border-radius: 9999px;
-      background: #8C5E3C;
-      border: 2px solid #FAF6F3;
-      cursor: pointer;
-    }
-  </style>
+    .meta-strip { grid-template-columns: repeat(2, 1fr); }
+    .triptych, .lockup-grid, .rules-grid { grid-template-columns: 1fr; }
+    .swatch-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .hero { padding: 76px 24px 40px; min-height: 680px; }
+    .swatch-grid { grid-template-columns: repeat(2, 1fr); }
+    .booklet-spread { grid-template-columns: 1fr; aspect-ratio: auto; }
+    .booklet-spread::after { display: none; }
+    .studio-brand { display: none; }
+  }
+</style>
 </head>
-<body class="selection:bg-sand selection:text-ivory">
+<body>
 
-  <!-- =================================================================
-       SHARED EXACT TRACED VECTOR SYMBOLS & 4-CORNER BOTANICAL RELIEF
-  ================================================================== -->
-  <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
-    <defs>
-      <!-- EXACT smooth quadratic Bezier #mark-b (viewBox="0 0 311.2 355.8") -->
-      <symbol id="mark-b" viewBox="0 0 311.2 355.8">
-        <path fill="currentColor" fill-rule="evenodd" d="M12.5,12.2Q25.8,21.5 30.0,25.1Q34.2,28.8 36.6,32.0Q39.0,35.2 39.6,38.0Q40.2,40.8 40.2,173.9Q40.2,307.0 40.0,311.9Q39.8,316.8 38.0,320.9Q36.2,325.0 32.6,328.5Q29.0,332.0 12.0,342.8Q72.5,343.2 73.1,342.8Q73.8,342.2 73.6,183.1Q73.5,24.0 74.0,20.8Q77.8,19.8 87.8,19.1Q97.8,18.5 113.4,18.8Q129.0,19.0 139.0,20.5Q149.0,22.0 157.0,24.4Q165.0,26.8 169.2,29.0Q173.5,31.2 176.8,33.6Q180.0,36.0 183.1,39.5Q186.2,43.0 189.0,48.2Q191.8,53.5 193.2,59.8Q194.8,66.0 194.8,74.5Q194.8,83.0 193.4,89.6Q192.0,96.2 189.0,103.1Q186.0,110.0 183.4,114.1Q180.8,118.2 177.4,122.6Q174.0,127.0 168.0,133.4Q162.0,139.8 140.6,159.2Q119.2,178.8 112.0,187.8Q104.8,196.8 101.0,203.6Q97.2,210.5 93.8,221.4Q90.2,232.2 89.5,237.6Q88.8,243.0 88.8,250.9Q88.8,258.8 89.9,266.5Q91.0,274.2 93.8,282.2Q96.5,290.2 101.1,298.4Q105.8,306.5 112.1,313.8Q118.5,321.0 123.0,324.5Q127.5,328.0 136.0,332.6Q144.5,337.2 153.4,339.9Q162.2,342.5 167.1,343.0Q172.0,343.5 178.0,343.5Q184.0,343.5 188.4,343.1Q192.8,342.8 199.9,341.1Q207.0,339.5 215.1,336.2Q223.2,333.0 231.8,327.6Q240.2,322.2 244.6,318.2Q249.0,314.2 253.0,309.6Q257.0,305.0 261.6,297.6Q266.2,290.2 267.9,286.4Q269.5,282.5 270.8,278.5Q272.0,274.5 273.5,266.4Q275.0,258.2 274.6,246.9Q274.2,235.5 271.2,225.1Q268.2,214.8 266.0,210.1Q263.8,205.5 260.5,200.4Q257.2,195.2 250.1,187.4Q243.0,179.5 236.0,174.2Q229.0,169.0 225.0,166.9Q221.0,164.8 211.5,161.2Q202.0,157.8 192.5,155.8Q193.5,157.5 198.1,161.2Q202.8,165.0 207.6,170.1Q212.5,175.2 218.2,183.5Q224.0,191.8 226.4,196.6Q228.8,201.5 231.5,210.0Q234.2,218.5 235.5,226.9Q236.8,235.2 236.9,246.8Q237.0,258.2 235.8,267.0Q234.5,275.8 233.1,280.5Q231.8,285.2 227.5,294.1Q223.2,303.0 219.2,308.0Q215.2,313.0 210.5,317.2Q205.8,321.5 202.4,323.5Q199.0,325.5 193.9,327.6Q188.8,329.8 182.4,330.9Q176.0,332.0 169.6,331.9Q163.2,331.8 156.8,330.4Q150.2,329.0 142.1,325.4Q134.0,321.8 126.5,315.8Q119.0,309.8 114.4,304.2Q109.8,298.8 107.8,295.5Q105.8,292.2 102.1,283.4Q98.5,274.5 97.0,265.1Q95.5,255.8 95.5,249.6Q95.5,243.5 96.0,239.5Q96.5,235.5 99.0,226.2Q101.5,217.0 104.4,211.0Q107.2,205.0 113.0,197.4Q118.8,189.8 123.1,185.5Q127.5,181.2 135.5,175.2Q143.5,169.2 171.9,151.8Q200.2,134.2 206.0,129.5Q211.8,124.8 216.9,118.6Q222.0,112.5 224.4,108.1Q226.8,103.8 228.6,98.2Q230.5,92.8 231.0,89.0Q231.5,85.2 231.5,79.8Q231.5,74.2 229.8,67.0Q228.0,59.8 224.6,53.8Q221.2,47.8 216.5,42.6Q211.8,37.5 204.4,32.6Q197.0,27.8 187.5,23.9Q178.0,20.0 167.6,17.5Q157.2,15.0 149.2,14.1Q141.2,13.2 129.6,12.8Q118.0,12.2 12.5,12.2Z" />
-        <circle cx="286.4" cy="330.7" r="12.9" fill="currentColor" />
-      </symbol>
+<!-- =========================================================
+     SVG SPRITE DEFINITIONS
+     1. Exact traced #mark-b and #mark-ba paths
+     2. 4-corner 3D embossed botanical branch relief symbol (#embossed-branches)
+        using directional top-left highlight (#C8AB84), base plaster (#A78762),
+        and crisp bottom-right shadow (#74583B) for authentic pressed plaster relief.
+     ========================================================= -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <defs>
+    <!-- Exact traced B. Monogram -->
+    <symbol id="mark-b" viewBox="0 0 311.2 355.8">
+      <path fill="currentColor" d="M12.5,12.2Q25.8,21.5 30.0,25.1Q34.2,28.8 36.6,32.0Q39.0,35.2 39.6,38.0Q40.2,40.8 40.2,173.9Q40.2,307.0 40.0,311.9Q39.8,316.8 38.0,320.9Q36.2,325.0 32.6,328.5Q29.0,332.0 12.0,342.8Q72.5,343.2 73.1,342.8Q73.8,342.2 73.6,183.1Q73.5,24.0 74.0,20.8Q77.8,19.8 87.8,19.1Q97.8,18.5 113.4,18.8Q129.0,19.0 139.0,20.5Q149.0,22.0 157.0,24.4Q165.0,26.8 169.2,29.0Q173.5,31.2 176.8,33.6Q180.0,36.0 183.1,39.5Q186.2,43.0 189.0,48.2Q191.8,53.5 193.2,59.8Q194.8,66.0 194.8,74.5Q194.8,83.0 193.4,89.6Q192.0,96.2 189.0,103.1Q186.0,110.0 183.4,114.1Q180.8,118.2 177.4,122.6Q174.0,127.0 168.0,133.4Q162.0,139.8 140.6,159.2Q119.2,178.8 112.0,187.8Q104.8,196.8 101.0,203.6Q97.2,210.5 93.8,221.4Q90.2,232.2 89.5,237.6Q88.8,243.0 88.8,250.9Q88.8,258.8 89.9,266.5Q91.0,274.2 93.8,282.2Q96.5,290.2 101.1,298.4Q105.8,306.5 112.1,313.8Q118.5,321.0 123.0,324.5Q127.5,328.0 136.0,332.6Q144.5,337.2 153.4,339.9Q162.2,342.5 167.1,343.0Q172.0,343.5 178.0,343.5Q184.0,343.5 188.4,343.1Q192.8,342.8 199.9,341.1Q207.0,339.5 215.1,336.2Q223.2,333.0 231.8,327.6Q240.2,322.2 244.6,318.2Q249.0,314.2 253.0,309.6Q257.0,305.0 261.6,297.6Q266.2,290.2 267.9,286.4Q269.5,282.5 270.8,278.5Q272.0,274.5 273.5,266.4Q275.0,258.2 274.6,246.9Q274.2,235.5 271.2,225.1Q268.2,214.8 266.0,210.1Q263.8,205.5 260.5,200.4Q257.2,195.2 250.1,187.4Q243.0,179.5 236.0,174.2Q229.0,169.0 225.0,166.9Q221.0,164.8 211.5,161.2Q202.0,157.8 192.5,155.8Q193.5,157.5 198.1,161.2Q202.8,165.0 207.6,170.1Q212.5,175.2 218.2,183.5Q224.0,191.8 226.4,196.6Q228.8,201.5 231.5,210.0Q234.2,218.5 235.5,226.9Q236.8,235.2 236.9,246.8Q237.0,258.2 235.8,267.0Q234.5,275.8 233.1,280.5Q231.8,285.2 227.5,294.1Q223.2,303.0 219.2,308.0Q215.2,313.0 210.5,317.2Q205.8,321.5 202.4,323.5Q199.0,325.5 193.9,327.6Q188.8,329.8 182.4,330.9Q176.0,332.0 169.6,331.9Q163.2,331.8 156.8,330.4Q150.2,329.0 142.1,325.4Q134.0,321.8 126.5,315.8Q119.0,309.8 114.4,304.2Q109.8,298.8 107.8,295.5Q105.8,292.2 102.1,283.4Q98.5,274.5 97.0,265.1Q95.5,255.8 95.5,249.6Q95.5,243.5 96.0,239.5Q96.5,235.5 99.0,226.2Q101.5,217.0 104.4,211.0Q107.2,205.0 113.0,197.4Q118.8,189.8 123.1,185.5Q127.5,181.2 135.5,175.2Q143.5,169.2 171.9,151.8Q200.2,134.2 206.0,129.5Q211.8,124.8 216.9,118.6Q222.0,112.5 224.4,108.1Q226.8,103.8 228.6,98.2Q230.5,92.8 231.0,89.0Q231.5,85.2 231.5,79.8Q231.5,74.2 229.8,67.0Q228.0,59.8 224.6,53.8Q221.2,47.8 216.5,42.6Q211.8,37.5 204.4,32.6Q197.0,27.8 187.5,23.9Q178.0,20.0 167.6,17.5Q157.2,15.0 149.2,14.1Q141.2,13.2 129.6,12.8Q118.0,12.2 12.5,12.2Z"/>
+      <circle fill="currentColor" cx="286.4" cy="330.7" r="12.9"/>
+    </symbol>
 
-      <!-- Stem-only B for Nuqta Fusion Lab -->
-      <symbol id="mark-b-stem" viewBox="0 0 311.2 355.8">
-        <path fill="currentColor" fill-rule="evenodd" d="M12.5,12.2Q25.8,21.5 30.0,25.1Q34.2,28.8 36.6,32.0Q39.0,35.2 39.6,38.0Q40.2,40.8 40.2,173.9Q40.2,307.0 40.0,311.9Q39.8,316.8 38.0,320.9Q36.2,325.0 32.6,328.5Q29.0,332.0 12.0,342.8Q72.5,343.2 73.1,342.8Q73.8,342.2 73.6,183.1Q73.5,24.0 74.0,20.8Q77.8,19.8 87.8,19.1Q97.8,18.5 113.4,18.8Q129.0,19.0 139.0,20.5Q149.0,22.0 157.0,24.4Q165.0,26.8 169.2,29.0Q173.5,31.2 176.8,33.6Q180.0,36.0 183.1,39.5Q186.2,43.0 189.0,48.2Q191.8,53.5 193.2,59.8Q194.8,66.0 194.8,74.5Q194.8,83.0 193.4,89.6Q192.0,96.2 189.0,103.1Q186.0,110.0 183.4,114.1Q180.8,118.2 177.4,122.6Q174.0,127.0 168.0,133.4Q162.0,139.8 140.6,159.2Q119.2,178.8 112.0,187.8Q104.8,196.8 101.0,203.6Q97.2,210.5 93.8,221.4Q90.2,232.2 89.5,237.6Q88.8,243.0 88.8,250.9Q88.8,258.8 89.9,266.5Q91.0,274.2 93.8,282.2Q96.5,290.2 101.1,298.4Q105.8,306.5 112.1,313.8Q118.5,321.0 123.0,324.5Q127.5,328.0 136.0,332.6Q144.5,337.2 153.4,339.9Q162.2,342.5 167.1,343.0Q172.0,343.5 178.0,343.5Q184.0,343.5 188.4,343.1Q192.8,342.8 199.9,341.1Q207.0,339.5 215.1,336.2Q223.2,333.0 231.8,327.6Q240.2,322.2 244.6,318.2Q249.0,314.2 253.0,309.6Q257.0,305.0 261.6,297.6Q266.2,290.2 267.9,286.4Q269.5,282.5 270.8,278.5Q272.0,274.5 273.5,266.4Q275.0,258.2 274.6,246.9Q274.2,235.5 271.2,225.1Q268.2,214.8 266.0,210.1Q263.8,205.5 260.5,200.4Q257.2,195.2 250.1,187.4Q243.0,179.5 236.0,174.2Q229.0,169.0 225.0,166.9Q221.0,164.8 211.5,161.2Q202.0,157.8 192.5,155.8Q193.5,157.5 198.1,161.2Q202.8,165.0 207.6,170.1Q212.5,175.2 218.2,183.5Q224.0,191.8 226.4,196.6Q228.8,201.5 231.5,210.0Q234.2,218.5 235.5,226.9Q236.8,235.2 236.9,246.8Q237.0,258.2 235.8,267.0Q234.5,275.8 233.1,280.5Q231.8,285.2 227.5,294.1Q223.2,303.0 219.2,308.0Q215.2,313.0 210.5,317.2Q205.8,321.5 202.4,323.5Q199.0,325.5 193.9,327.6Q188.8,329.8 182.4,330.9Q176.0,332.0 169.6,331.9Q163.2,331.8 156.8,330.4Q150.2,329.0 142.1,325.4Q134.0,321.8 126.5,315.8Q119.0,309.8 114.4,304.2Q109.8,298.8 107.8,295.5Q105.8,292.2 102.1,283.4Q98.5,274.5 97.0,265.1Q95.5,255.8 95.5,249.6Q95.5,243.5 96.0,239.5Q96.5,235.5 99.0,226.2Q101.5,217.0 104.4,211.0Q107.2,205.0 113.0,197.4Q118.8,189.8 123.1,185.5Q127.5,181.2 135.5,175.2Q143.5,169.2 171.9,151.8Q200.2,134.2 206.0,129.5Q211.8,124.8 216.9,118.6Q222.0,112.5 224.4,108.1Q226.8,103.8 228.6,98.2Q230.5,92.8 231.0,89.0Q231.5,85.2 231.5,79.8Q231.5,74.2 229.8,67.0Q228.0,59.8 224.6,53.8Q221.2,47.8 216.5,42.6Q211.8,37.5 204.4,32.6Q197.0,27.8 187.5,23.9Q178.0,20.0 167.6,17.5Q157.2,15.0 149.2,14.1Q141.2,13.2 129.6,12.8Q118.0,12.2 12.5,12.2Z" />
-      </symbol>
+    <!-- Exact traced Arabic bā’ (ب) -->
+    <symbol id="mark-ba" viewBox="0 0 353.0 220.5">
+      <path fill="currentColor" d="M303.8,12.2Q307.2,28.8 307.2,36.0Q307.2,43.2 305.6,49.6Q304.0,56.0 298.9,65.2Q293.8,74.5 289.4,78.6Q285.0,82.8 276.8,87.6Q268.5,92.5 261.9,95.1Q255.2,97.8 242.1,101.1Q229.0,104.5 200.4,109.4Q171.8,114.2 154.1,115.1Q136.5,116.0 128.9,115.6Q121.2,115.2 113.2,114.0Q105.2,112.8 96.4,110.4Q87.5,108.0 81.6,105.6Q75.8,103.2 71.5,101.0Q67.2,98.8 61.9,94.1Q56.5,89.5 53.6,84.9Q50.8,80.2 49.6,76.0Q48.5,71.8 48.2,66.5Q48.0,61.2 48.8,55.0Q49.5,48.8 51.0,43.6Q52.5,38.5 60.5,24.0Q59.8,23.2 24.2,24.0Q16.2,40.2 14.5,47.8Q12.8,55.2 12.4,64.0Q12.0,72.8 13.2,80.0Q14.5,87.2 15.9,91.4Q17.2,95.5 20.6,101.5Q24.0,107.5 26.2,110.4Q28.5,113.2 34.6,118.9Q40.8,124.5 47.1,128.5Q53.5,132.5 59.6,135.2Q65.8,138.0 77.5,141.5Q89.2,145.0 105.2,147.2Q121.2,149.5 136.9,149.8Q152.5,150.0 173.2,147.9Q194.0,145.8 218.0,141.4Q242.0,137.0 257.6,132.4Q273.2,127.8 282.2,123.6Q291.2,119.5 300.1,113.8Q309.0,108.0 316.0,101.1Q323.0,94.2 328.4,85.5Q333.8,76.8 336.9,66.2Q340.0,55.8 340.4,44.1Q340.8,32.5 339.5,23.1Q338.2,13.8 337.8,12.9Q337.2,12.0 303.8,12.2Z"/>
+      <path fill="currentColor" d="M153.0,185.2L153.2,208.5L181.8,208.0L181.2,185.0Z"/>
+    </symbol>
 
-      <!-- EXACT smooth quadratic Bezier #mark-ba (viewBox="0 0 353.0 220.5") -->
-      <symbol id="mark-ba" viewBox="0 0 353.0 220.5">
-        <path fill="currentColor" d="M303.8,12.2Q307.2,28.8 307.2,36.0Q307.2,43.2 305.6,49.6Q304.0,56.0 298.9,65.2Q293.8,74.5 289.4,78.6Q285.0,82.8 276.8,87.6Q268.5,92.5 261.9,95.1Q255.2,97.8 242.1,101.1Q229.0,104.5 200.4,109.4Q171.8,114.2 154.1,115.1Q136.5,116.0 128.9,115.6Q121.2,115.2 113.2,114.0Q105.2,112.8 96.4,110.4Q87.5,108.0 81.6,105.6Q75.8,103.2 71.5,101.0Q67.2,98.8 61.9,94.1Q56.5,89.5 53.6,84.9Q50.8,80.2 49.6,76.0Q48.5,71.8 48.2,66.5Q48.0,61.2 48.8,55.0Q49.5,48.8 51.0,43.6Q52.5,38.5 60.5,24.0Q59.8,23.2 24.2,24.0Q16.2,40.2 14.5,47.8Q12.8,55.2 12.4,64.0Q12.0,72.8 13.2,80.0Q14.5,87.2 15.9,91.4Q17.2,95.5 20.6,101.5Q24.0,107.5 26.2,110.4Q28.5,113.2 34.6,118.9Q40.8,124.5 47.1,128.5Q53.5,132.5 59.6,135.2Q65.8,138.0 77.5,141.5Q89.2,145.0 105.2,147.2Q121.2,149.5 136.9,149.8Q152.5,150.0 173.2,147.9Q194.0,145.8 218.0,141.4Q242.0,137.0 257.6,132.4Q273.2,127.8 282.2,123.6Q291.2,119.5 300.1,113.8Q309.0,108.0 316.0,101.1Q323.0,94.2 328.4,85.5Q333.8,76.8 336.9,66.2Q340.0,55.8 340.4,44.1Q340.8,32.5 339.5,23.1Q338.2,13.8 337.8,12.9Q337.2,12.0 303.8,12.2Z" />
-        <path fill="currentColor" d="M153.0,185.2L153.2,208.5L181.8,208.0L181.2,185.0Z" />
-      </symbol>
+    <!-- Single corner botanical spray geometry (reused for all 4 corners with bevel relief) -->
+    <g id="botanical-spray">
+      <!-- Main sweeping stems -->
+      <path d="M-12,72 C78,44 166,46 278,68 C332,79 384,78 426,52" fill="none" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M-10,88 C92,102 184,150 286,184 C362,210 434,210 516,174" fill="none" stroke-width="8" stroke-linecap="round"/>
+      <path d="M62,92 C110,74 172,96 226,134" fill="none" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M-8,112 C68,162 128,224 198,282 C226,306 250,342 268,376" fill="none" stroke-width="5" stroke-linecap="round"/>
+      <!-- Pointed embossed leaves along top stem -->
+      <path d="M98,53 C102,22 122,8 148,10 C142,36 124,52 98,53 Z"/>
+      <path d="M148,48 C156,74 176,88 198,86 C188,62 170,48 148,48 Z"/>
+      <path d="M276,68 C286,34 312,18 342,20 C332,50 308,68 276,68 Z"/>
+      <!-- Pointed embossed leaves along main diagonal stem -->
+      <path d="M188,128 C202,98 228,88 256,94 C240,120 216,132 188,128 Z"/>
+      <path d="M212,140 C222,168 240,184 262,188 C256,162 238,144 212,140 Z"/>
+      <path d="M74,154 C64,184 68,208 82,222 C96,198 94,174 74,154 Z"/>
+      <path d="M126,168 C142,146 164,142 184,150 C168,170 148,176 126,168 Z"/>
+      <path d="M196,264 C180,292 178,316 190,336 C210,316 212,288 196,264 Z"/>
+    </g>
 
-      <!-- Body-only Arabic bā' for Nuqta Fusion Lab -->
-      <symbol id="mark-ba-body" viewBox="0 0 353.0 220.5">
-        <path fill="currentColor" d="M303.8,12.2Q307.2,28.8 307.2,36.0Q307.2,43.2 305.6,49.6Q304.0,56.0 298.9,65.2Q293.8,74.5 289.4,78.6Q285.0,82.8 276.8,87.6Q268.5,92.5 261.9,95.1Q255.2,97.8 242.1,101.1Q229.0,104.5 200.4,109.4Q171.8,114.2 154.1,115.1Q136.5,116.0 128.9,115.6Q121.2,115.2 113.2,114.0Q105.2,112.8 96.4,110.4Q87.5,108.0 81.6,105.6Q75.8,103.2 71.5,101.0Q67.2,98.8 61.9,94.1Q56.5,89.5 53.6,84.9Q50.8,80.2 49.6,76.0Q48.5,71.8 48.2,66.5Q48.0,61.2 48.8,55.0Q49.5,48.8 51.0,43.6Q52.5,38.5 60.5,24.0Q59.8,23.2 24.2,24.0Q16.2,40.2 14.5,47.8Q12.8,55.2 12.4,64.0Q12.0,72.8 13.2,80.0Q14.5,87.2 15.9,91.4Q17.2,95.5 20.6,101.5Q24.0,107.5 26.2,110.4Q28.5,113.2 34.6,118.9Q40.8,124.5 47.1,128.5Q53.5,132.5 59.6,135.2Q65.8,138.0 77.5,141.5Q89.2,145.0 105.2,147.2Q121.2,149.5 136.9,149.8Q152.5,150.0 173.2,147.9Q194.0,145.8 218.0,141.4Q242.0,137.0 257.6,132.4Q273.2,127.8 282.2,123.6Q291.2,119.5 300.1,113.8Q309.0,108.0 316.0,101.1Q323.0,94.2 328.4,85.5Q333.8,76.8 336.9,66.2Q340.0,55.8 340.4,44.1Q340.8,32.5 339.5,23.1Q338.2,13.8 337.8,12.9Q337.2,12.0 303.8,12.2Z" />
-      </symbol>
+    <!-- Full 4-corner 3D embossed botanical relief overlay (viewBox 1000x1000) -->
+    <symbol id="embossed-branches" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
+      <!-- TOP-LEFT -->
+      <g>
+        <use href="#botanical-spray" transform="translate(3,3.5)" fill="#74583B" stroke="#74583B" opacity="0.62"/>
+        <use href="#botanical-spray" transform="translate(-2.5,-2.5)" fill="#C9AC86" stroke="#C9AC86" opacity="0.72"/>
+        <use href="#botanical-spray" fill="#A78762" stroke="#A78762" opacity="0.96"/>
+      </g>
+      <!-- TOP-RIGHT -->
+      <g transform="translate(1000,0) scale(-1,1)">
+        <use href="#botanical-spray" transform="translate(-3,3.5)" fill="#74583B" stroke="#74583B" opacity="0.62"/>
+        <use href="#botanical-spray" transform="translate(2.5,-2.5)" fill="#C9AC86" stroke="#C9AC86" opacity="0.72"/>
+        <use href="#botanical-spray" fill="#A78762" stroke="#A78762" opacity="0.96"/>
+      </g>
+      <!-- BOTTOM-LEFT -->
+      <g transform="translate(0,1000) scale(1,-1)">
+        <use href="#botanical-spray" transform="translate(3,-3.5)" fill="#74583B" stroke="#74583B" opacity="0.62"/>
+        <use href="#botanical-spray" transform="translate(-2.5,2.5)" fill="#C9AC86" stroke="#C9AC86" opacity="0.72"/>
+        <use href="#botanical-spray" fill="#A78762" stroke="#A78762" opacity="0.96"/>
+      </g>
+      <!-- BOTTOM-RIGHT -->
+      <g transform="translate(1000,1000) scale(-1,-1)">
+        <use href="#botanical-spray" transform="translate(-3,-3.5)" fill="#74583B" stroke="#74583B" opacity="0.62"/>
+        <use href="#botanical-spray" transform="translate(2.5,2.5)" fill="#C9AC86" stroke="#C9AC86" opacity="0.72"/>
+        <use href="#botanical-spray" fill="#A78762" stroke="#A78762" opacity="0.96"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
 
-      <!-- Dual-stroke Plaster Relief Emboss Filter (#B2926D highlight / #987A56 shadow) -->
-      <filter id="plaster-relief" x="-15%" y="-15%" width="130%" height="130%">
-        <feDropShadow dx="-1.4" dy="-1.4" stdDeviation="1.1" flood-color="#B2926D" flood-opacity="0.95" />
-        <feDropShadow dx="1.8" dy="2.1" stdDeviation="1.8" flood-color="#7B6142" flood-opacity="0.7" />
-      </filter>
-
-      <!-- REUSABLE 4-CORNER BOTANICAL RELIEF OVERLAY (Logo.jpg signature frame) -->
-      <symbol id="botanical-frame-4corner" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">
-        <g filter="url(#plaster-relief)" fill="none" stroke-linecap="round">
-          <!-- Top-Left sweeping right -->
-          <path d="M-20,65 C85,48 180,82 290,155 C345,190 390,192 435,172" stroke="#9F805B" stroke-width="3.6" />
-          <path d="M-15,105 C72,115 150,152 245,212" stroke="#9F805B" stroke-width="2.4" />
-          <path d="M98,62 C112,32 132,16 154,14 C146,40 128,58 98,62 Z" fill="#A1825D" stroke="#987A56" stroke-width="0.9" />
-          <path d="M192,102 C214,76 238,68 262,72 C242,96 218,106 192,102 Z" fill="#A1825D" stroke="#987A56" stroke-width="0.9" />
-          <path d="M148,148 C132,126 122,118 106,118 C118,136 132,148 148,148 Z" fill="#A1825D" stroke="#987A56" stroke-width="0.8" />
-          <path d="M278,154 C288,128 302,112 318,108 C312,132 298,148 278,154 Z" fill="#A1825D" stroke="#987A56" stroke-width="0.8" />
-
-          <!-- Top-Right sweeping down-left -->
-          <path d="M775,-20 C725,95 660,185 570,295 C525,350 515,400 530,450" stroke="#9F805B" stroke-width="3.6" />
-          <path d="M815,75 C720,130 635,190 545,260" stroke="#9F805B" stroke-width="2.5" />
-          <path d="M685,78 C668,46 654,32 632,26 C640,56 658,76 685,78 Z" fill="#A1825D" stroke="#987A56" stroke-width="0.9" />
-          <path d="M618,185 C586,166 564,160 542,164 C562,186 588,194 618,185 Z" fill="#A1825D" stroke="#987A56" stroke-width="0.9" />
-          <path d="M555,255 C526,244 504,244 484,254 C506,270 530,272 555,255 Z" fill="#A1825D" stroke="#987A56" stroke-width="0.9" />
-          <path d="M740,148 C758,124 776,112 798,110 C786,134 766,148 740,148 Z" fill="#A1825D" stroke="#987A56" stroke-width="0.8" />
-
-          <!-- Bottom-Left sweeping up-right -->
-          <path d="M25,1020 C75,895 140,805 228,690 C268,638 272,588 258,540" stroke="#9F805B" stroke-width="3.6" />
-          <path d="M-15,910 C82,855 168,795 256,722" stroke="#9F805B" stroke-width="2.4" />
-          <path d="M112,908 C128,938 144,954 166,958 C156,932 138,912 112,908 Z" fill="#A1825D" stroke="#987A56" stroke-width="0.9" />
-          <path d="M178,798 C208,816 232,822 254,818 C234,796 208,788 178,798 Z" fill="#A1825D" stroke="#987A56" stroke-width="0.9" />
-          <path d="M68,838 C52,812 36,800 14,798 C28,822 46,836 68,838 Z" fill="#A1825D" stroke="#987A56" stroke-width="0.8" />
-          <path d="M242,728 C268,742 292,744 312,734 C290,718 266,714 242,728 Z" fill="#A1825D" stroke="#987A56" stroke-width="0.8" />
-
-          <!-- Bottom-Right sweeping up-left -->
-          <path d="M820,940 C715,952 620,916 510,842 C456,806 410,806 365,826" stroke="#9F805B" stroke-width="3.6" />
-          <path d="M815,895 C728,885 650,848 558,788" stroke="#9F805B" stroke-width="2.4" />
-          <path d="M702,938 C688,966 668,982 646,986 C654,960 672,942 702,938 Z" fill="#A1825D" stroke="#987A56" stroke-width="0.9" />
-          <path d="M610,896 C588,922 564,930 540,926 C560,902 584,892 610,896 Z" fill="#A1825D" stroke="#987A56" stroke-width="0.9" />
-          <path d="M652,848 C668,870 678,878 694,878 C682,860 668,848 652,848 Z" fill="#A1825D" stroke="#987A56" stroke-width="0.8" />
-          <path d="M522,844 C512,870 498,886 482,890 C488,866 502,850 522,844 Z" fill="#A1825D" stroke="#987A56" stroke-width="0.8" />
-        </g>
-      </symbol>
-    </defs>
-  </svg>
-
-  <!-- Scroll Progress Bar -->
-  <div id="scroll-track" class="fixed top-0 left-0 right-0 h-[2px] bg-espresso/15 z-[100]">
-    <div id="scroll-progress" class="h-full bg-terracotta w-0"></div>
+<!-- Floating Studio Bar -->
+<nav class="studio-bar" aria-label="Case study navigation">
+  <span class="studio-brand">B.</span>
+  <div class="studio-nav">
+    <a href="#brief">01 Brief</a>
+    <a href="#origin">02 Origin</a>
+    <a href="#grid">03 Grid</a>
+    <a href="#material">04 Material</a>
+    <a href="#print">05 Print</a>
+    <a href="#feed">06 Feed</a>
+    <a href="#rules">07 Rules</a>
   </div>
+  <button class="export-btn" id="toggleExportBtn">Clean Export Mode</button>
+</nav>
+<button class="exit-export" id="exitExportBtn">Exit Export Mode</button>
 
-  <!-- Restore UI button (Clean Export Mode only) -->
-  <button
-    id="exit-export-btn"
-    onclick="toggleCleanExport()"
-    class="fixed bottom-5 right-5 z-[120] items-center gap-2 bg-charcoal/90 text-creamMark border border-sandLight/50 px-4 py-1.5 rounded-full font-mono text-[10px] uppercase tracking-[0.14em] hover:bg-terracotta transition cursor-pointer shadow-xl"
-  >
-    <span class="w-1.5 h-1.5 rounded-full bg-sandLight"></span> Exit Export (Esc)
-  </button>
+<main class="canvas">
 
-  <!-- Top Floating Studio Bar -->
-  <header
-    id="studio-nav"
-    class="fixed top-3 left-1/2 -translate-x-1/2 z-[95] w-[96%] max-w-[1360px] h-11 bg-charcoal/85 backdrop-blur-md border border-creamMark/15 px-4 sm:px-5 rounded-full flex items-center justify-between gap-3 shadow-[0_14px_38px_rgba(23,18,14,0.3)]"
-  >
-    <a href="#artboard-01" class="flex items-center gap-2 text-creamMark shrink-0">
-      <svg class="w-4 h-4"><use href="#mark-b" /></svg>
-      <span class="font-mono text-[10px] tracking-[0.16em] uppercase hidden sm:inline">THE LETTER BA · CASE STUDY</span>
-    </a>
+  <!-- =========================================================
+       ARTBOARD 01 — HERO COVER
+       ========================================================= -->
+  <section class="board hero plaster-surface" id="heroBoard">
+    <svg class="emboss-svg-layer" aria-hidden="true"><use href="#embossed-branches"/></svg>
 
-    <nav class="hidden xl:flex items-center gap-3.5 font-mono text-[10px] uppercase tracking-[0.1em] text-creamMark/65">
-      <a href="#artboard-02" class="hover:text-creamMark transition">01 Brief</a>
-      <a href="#artboard-04" class="hover:text-creamMark transition">02 Origin</a>
-      <a href="#artboard-05" class="hover:text-creamMark transition">03 Grid</a>
-      <a href="#artboard-06" class="hover:text-creamMark transition">04 Material</a>
-      <a href="#artboard-08" class="hover:text-creamMark transition">05 Print</a>
-      <a href="#artboard-09" class="hover:text-creamMark transition">06 Feed</a>
-      <a href="#artboard-10" class="hover:text-creamMark transition">07 Rules</a>
-    </nav>
+    <div class="hero-top plaster-content">
+      <span>Brand Identity Case Study · 2023</span>
+      <div class="hero-toggle" role="group" aria-label="Lighting toggle">
+        <button class="active" data-light="embossed">Embossed Plaster</button>
+        <button data-light="sunlit">Sunlit Wall Mockup</button>
+      </div>
+    </div>
 
-    <div class="flex items-center gap-2 shrink-0">
-      <label class="border border-creamMark/25 hover:border-creamMark text-creamMark/90 px-3 py-1 rounded-full font-mono text-[9.5px] uppercase tracking-[0.1em] transition cursor-pointer">
-        Load Logo.jpg
-        <input type="file" accept="image/*" class="hidden" onchange="loadCustomPlasterBg(event)" />
-      </label>
-      <button
-        onclick="toggleCleanExport()"
-        class="bg-creamMark hover:bg-white text-espresso px-3.5 py-1 rounded-full font-mono text-[9.5px] font-medium uppercase tracking-[0.1em] transition cursor-pointer"
-      >
-        Clean Export Mode
+    <div class="hero-center plaster-content">
+      <svg class="hero-mark" aria-label="The Letter BA monogram"><use href="#mark-b"/></svg>
+      <h1 class="hero-title">THE LETTER BA</h1>
+      <p class="hero-sub">Interior Styling · Brand Identity</p>
+    </div>
+
+    <div class="hero-bottom plaster-content">
+      <span>Ahmedabad, Gujarat · India</span>
+      <span>Design · Idrish Bhatia</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ARTBOARD 02 — PROJECT OVERVIEW / NARRATIVE
+       ========================================================= -->
+  <section class="board overview" id="brief">
+    <span class="eyebrow">01 · Project Overview</span>
+    <div class="overview-grid">
+      <h2 class="overview-heading">A quiet mark for rooms shaped by <em>detail</em>.</h2>
+      <div class="narrative-col">
+        <div class="narrative-block">
+          <h3>The Brief</h3>
+          <p>Founded by Batul Modi in Ahmedabad, The Letter BA is an interior styling and curation practice built around calm proportion, tactile finishes, and lived-in warmth. The identity needed to feel architectural yet intimate—able to sit quietly beside photographed interiors, embossed stationery, and digital storytelling without ever competing for attention.</p>
+        </div>
+        <div class="narrative-block">
+          <h3>The Concept</h3>
+          <p>The signature monogram unites two scripts into a single gesture: the classical Latin <strong>B</strong> representing Batul, paired with the crisp full stop inspired by the square <em>nuqta</em> of the Arabic letter <strong>bā’ (ب)</strong>. Across hero and tactile touchpoints, the cream ivory mark rests at the centre of warm sand plaster (`#A78762`) framed by embossed botanical branches sweeping inward from all four corners.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="meta-strip">
+      <div class="meta-item">
+        <div class="label">Client</div>
+        <div class="value">The Letter BA</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Practice</div>
+        <div class="value">Interior Styling</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Location</div>
+        <div class="value">Ahmedabad, Gujarat</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Year &amp; Scope</div>
+        <div class="value">2023 · Identity &amp; Feed</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ARTBOARD 03 — PULL QUOTE STATEMENT
+       ========================================================= -->
+  <section class="board quote-board">
+    <p class="quote-text">A room, down to the last detail<span class="dot">.</span></p>
+    <div class="quote-mark-wrap">
+      <svg class="quote-mark" aria-hidden="true"><use href="#mark-b"/></svg>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ARTBOARD 04 — ORIGIN TRIPTYCH & INTERACTIVE NUQTA FUSION LAB
+       ========================================================= -->
+  <section class="board origin-board" id="origin">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">02 · Concept &amp; Origin</span>
+        <h2 class="section-title">From script root to tactile surface.</h2>
+      </div>
+      <p class="section-desc">Every element of The Letter BA identity descends from a single bilingual premise: the calligraphic dot beneath Arabic <em>bā’</em> resolves into the decisive period beside Batul’s serif initial.</p>
+    </div>
+
+    <div class="triptych">
+      <!-- Tile 01 -->
+      <div class="tile plaster-surface">
+        <svg class="emboss-svg-layer" aria-hidden="true"><use href="#embossed-branches"/></svg>
+        <div class="tile-top plaster-content"><span>01 · Root</span><span>Arabic bā’</span></div>
+        <div class="tile-body plaster-content">
+          <svg style="width:170px;color:var(--cream)" aria-label="Arabic letter ba"><use href="#mark-ba"/></svg>
+        </div>
+        <p class="tile-caption plaster-content">The horizontal sweep and square <em>nuqta</em> beneath it anchor the cultural root.</p>
+      </div>
+
+      <!-- Tile 02 -->
+      <div class="tile plaster-surface">
+        <svg class="emboss-svg-layer" aria-hidden="true"><use href="#embossed-branches"/></svg>
+        <div class="tile-top plaster-content"><span>02 · Signature</span><span>Monogram</span></div>
+        <div class="tile-body plaster-content">
+          <svg style="width:145px;color:var(--cream)" aria-label="B dot monogram"><use href="#mark-b"/></svg>
+        </div>
+        <p class="tile-caption plaster-content">The Latin serif <strong>B</strong> adopts the dot as a quiet full stop—signalling a finished room.</p>
+      </div>
+
+      <!-- Tile 03 -->
+      <div class="tile plaster-surface">
+        <svg class="emboss-svg-layer" aria-hidden="true"><use href="#embossed-branches"/></svg>
+        <div class="tile-top plaster-content"><span>03 · Surface</span><span>Relief Plaster</span></div>
+        <div class="tile-body plaster-content"></div>
+        <p class="tile-caption plaster-content">Four-corner embossed botanical branches leaving a calm, open sand plaster centre.</p>
+      </div>
+    </div>
+
+    <!-- Interactive Nuqta Fusion Lab -->
+    <div class="fusion-lab">
+      <div class="fusion-stage">
+        <svg class="fusion-ba" id="fusionBa" style="width:210px" viewBox="0 0 353.0 220.5" aria-hidden="true">
+          <path fill="currentColor" d="M303.8,12.2Q307.2,28.8 307.2,36.0Q307.2,43.2 305.6,49.6Q304.0,56.0 298.9,65.2Q293.8,74.5 289.4,78.6Q285.0,82.8 276.8,87.6Q268.5,92.5 261.9,95.1Q255.2,97.8 242.1,101.1Q229.0,104.5 200.4,109.4Q171.8,114.2 154.1,115.1Q136.5,116.0 128.9,115.6Q121.2,115.2 113.2,114.0Q105.2,112.8 96.4,110.4Q87.5,108.0 81.6,105.6Q75.8,103.2 71.5,101.0Q67.2,98.8 61.9,94.1Q56.5,89.5 53.6,84.9Q50.8,80.2 49.6,76.0Q48.5,71.8 48.2,66.5Q48.0,61.2 48.8,55.0Q49.5,48.8 51.0,43.6Q52.5,38.5 60.5,24.0Q59.8,23.2 24.2,24.0Q16.2,40.2 14.5,47.8Q12.8,55.2 12.4,64.0Q12.0,72.8 13.2,80.0Q14.5,87.2 15.9,91.4Q17.2,95.5 20.6,101.5Q24.0,107.5 26.2,110.4Q28.5,113.2 34.6,118.9Q40.8,124.5 47.1,128.5Q53.5,132.5 59.6,135.2Q65.8,138.0 77.5,141.5Q89.2,145.0 105.2,147.2Q121.2,149.5 136.9,149.8Q152.5,150.0 173.2,147.9Q194.0,145.8 218.0,141.4Q242.0,137.0 257.6,132.4Q273.2,127.8 282.2,123.6Q291.2,119.5 300.1,113.8Q309.0,108.0 316.0,101.1Q323.0,94.2 328.4,85.5Q333.8,76.8 336.9,66.2Q340.0,55.8 340.4,44.1Q340.8,32.5 339.5,23.1Q338.2,13.8 337.8,12.9Q337.2,12.0 303.8,12.2Z"/>
+        </svg>
+        <svg class="fusion-b" id="fusionB" style="width:160px;opacity:0" viewBox="0 0 311.2 355.8" aria-hidden="true">
+          <path fill="currentColor" d="M12.5,12.2Q25.8,21.5 30.0,25.1Q34.2,28.8 36.6,32.0Q39.0,35.2 39.6,38.0Q40.2,40.8 40.2,173.9Q40.2,307.0 40.0,311.9Q39.8,316.8 38.0,320.9Q36.2,325.0 32.6,328.5Q29.0,332.0 12.0,342.8Q72.5,343.2 73.1,342.8Q73.8,342.2 73.6,183.1Q73.5,24.0 74.0,20.8Q77.8,19.8 87.8,19.1Q97.8,18.5 113.4,18.8Q129.0,19.0 139.0,20.5Q149.0,22.0 157.0,24.4Q165.0,26.8 169.2,29.0Q173.5,31.2 176.8,33.6Q180.0,36.0 183.1,39.5Q186.2,43.0 189.0,48.2Q191.8,53.5 193.2,59.8Q194.8,66.0 194.8,74.5Q194.8,83.0 193.4,89.6Q192.0,96.2 189.0,103.1Q186.0,110.0 183.4,114.1Q180.8,118.2 177.4,122.6Q174.0,127.0 168.0,133.4Q162.0,139.8 140.6,159.2Q119.2,178.8 112.0,187.8Q104.8,196.8 101.0,203.6Q97.2,210.5 93.8,221.4Q90.2,232.2 89.5,237.6Q88.8,243.0 88.8,250.9Q88.8,258.8 89.9,266.5Q91.0,274.2 93.8,282.2Q96.5,290.2 101.1,298.4Q105.8,306.5 112.1,313.8Q118.5,321.0 123.0,324.5Q127.5,328.0 136.0,332.6Q144.5,337.2 153.4,339.9Q162.2,342.5 167.1,343.0Q172.0,343.5 178.0,343.5Q184.0,343.5 188.4,343.1Q192.8,342.8 199.9,341.1Q207.0,339.5 215.1,336.2Q223.2,333.0 231.8,327.6Q240.2,322.2 244.6,318.2Q249.0,314.2 253.0,309.6Q257.0,305.0 261.6,297.6Q266.2,290.2 267.9,286.4Q269.5,282.5 270.8,278.5Q272.0,274.5 273.5,266.4Q275.0,258.2 274.6,246.9Q274.2,235.5 271.2,225.1Q268.2,214.8 266.0,210.1Q263.8,205.5 260.5,200.4Q257.2,195.2 250.1,187.4Q243.0,179.5 236.0,174.2Q229.0,169.0 225.0,166.9Q221.0,164.8 211.5,161.2Q202.0,157.8 192.5,155.8Q193.5,157.5 198.1,161.2Q202.8,165.0 207.6,170.1Q212.5,175.2 218.2,183.5Q224.0,191.8 226.4,196.6Q228.8,201.5 231.5,210.0Q234.2,218.5 235.5,226.9Q236.8,235.2 236.9,246.8Q237.0,258.2 235.8,267.0Q234.5,275.8 233.1,280.5Q231.8,285.2 227.5,294.1Q223.2,303.0 219.2,308.0Q215.2,313.0 210.5,317.2Q205.8,321.5 202.4,323.5Q199.0,325.5 193.9,327.6Q188.8,329.8 182.4,330.9Q176.0,332.0 169.6,331.9Q163.2,331.8 156.8,330.4Q150.2,329.0 142.1,325.4Q134.0,321.8 126.5,315.8Q119.0,309.8 114.4,304.2Q109.8,298.8 107.8,295.5Q105.8,292.2 102.1,283.4Q98.5,274.5 97.0,265.1Q95.5,255.8 95.5,249.6Q95.5,243.5 96.0,239.5Q96.5,235.5 99.0,226.2Q101.5,217.0 104.4,211.0Q107.2,205.0 113.0,197.4Q118.8,189.8 123.1,185.5Q127.5,181.2 135.5,175.2Q143.5,169.2 171.9,151.8Q200.2,134.2 206.0,129.5Q211.8,124.8 216.9,118.6Q222.0,112.5 224.4,108.1Q226.8,103.8 228.6,98.2Q230.5,92.8 231.0,89.0Q231.5,85.2 231.5,79.8Q231.5,74.2 229.8,67.0Q228.0,59.8 224.6,53.8Q221.2,47.8 216.5,42.6Q211.8,37.5 204.4,32.6Q197.0,27.8 187.5,23.9Q178.0,20.0 167.6,17.5Q157.2,15.0 149.2,14.1Q141.2,13.2 129.6,12.8Q118.0,12.2 12.5,12.2Z"/>
+        </svg>
+        <div class="fusion-dot" id="fusionDot"></div>
+      </div>
+      <div class="fusion-control">
+        <span>ب · Nuqta</span>
+        <input type="range" id="fusionSlider" min="0" max="100" value="0" aria-label="Morph Arabic nuqta into Latin full stop">
+        <span>B. · Full Stop</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ARTBOARD 05 — GEOMETRIC CONSTRUCTION GRID
+       ========================================================= -->
+  <section class="board grid-board" id="grid">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">03 · Construction &amp; Proportion</span>
+        <h2 class="section-title">Optical balance on a measured spine.</h2>
+      </div>
+      <div class="grid-controls">
+        <button class="pill-btn active" data-layer="grid">Grid Lines</button>
+        <button class="pill-btn active" data-layer="arcs">Optical Arcs</button>
+        <button class="pill-btn active" data-layer="measures">Measurements</button>
+      </div>
+    </div>
+
+    <div class="drafting-canvas" id="draftingCanvas">
+      <svg viewBox="0 0 760 440" aria-label="Geometric construction grid of The Letter BA monogram">
+        <g class="layer-grid" stroke="rgba(42,34,28,0.1)" stroke-width="1">
+          <line x1="80" y1="60" x2="680" y2="60"/>
+          <line x1="80" y1="140" x2="680" y2="140"/>
+          <line x1="80" y1="220" x2="680" y2="220"/>
+          <line x1="80" y1="300" x2="680" y2="300"/>
+          <line x1="80" y1="380" x2="680" y2="380"/>
+          <line x1="220" y1="30" x2="220" y2="410"/>
+          <line x1="380" y1="30" x2="380" y2="410"/>
+          <line x1="540" y1="30" x2="540" y2="410"/>
+        </g>
+        <g class="layer-arcs" fill="none" stroke="#8C5E3C" stroke-width="1" stroke-dasharray="4 4" opacity="0.72">
+          <circle cx="386" cy="144" r="68"/>
+          <circle cx="402" cy="282" r="96"/>
+          <circle cx="496" cy="358" r="24"/>
+        </g>
+        <svg x="230" y="42" width="300" height="356" style="color:var(--espresso)">
+          <use href="#mark-b"/>
+        </svg>
+        <g class="layer-measures" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8C5E3C">
+          <line x1="168" y1="54" x2="168" y2="386" stroke="#8C5E3C" stroke-width="1"/>
+          <line x1="162" y1="54" x2="174" y2="54" stroke="#8C5E3C"/>
+          <line x1="162" y1="386" x2="174" y2="386" stroke="#8C5E3C"/>
+          <text x="122" y="224">≈14x</text>
+          <text x="488" y="398">x</text>
+          <text x="438" y="346">≈1.5x</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ARTBOARD 06 — MATERIAL & COLOUR SYSTEM
+       ========================================================= -->
+  <section class="board material-board" id="material">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">04 · Colour &amp; Material</span>
+        <h2 class="section-title">Pigments drawn from limewash plaster.</h2>
+      </div>
+      <p class="section-desc">Click any swatch below to copy its hex value. The palette pairs warm architectural neutrals with restrained terracotta and deep espresso ink.</p>
+    </div>
+
+    <div class="swatch-grid">
+      <button class="swatch" data-hex="#A78762">
+        <div class="swatch-color" style="background:#A78762"></div>
+        <div class="swatch-info"><div class="swatch-name">Botanical Sand</div><div class="swatch-hex">#A78762</div><span class="copy-hint">Click to copy</span></div>
+      </button>
+      <button class="swatch" data-hex="#987A56">
+        <div class="swatch-color" style="background:#987A56"></div>
+        <div class="swatch-info"><div class="swatch-name">Deboss Shadow</div><div class="swatch-hex">#987A56</div><span class="copy-hint">Click to copy</span></div>
+      </button>
+      <button class="swatch" data-hex="#B2926D">
+        <div class="swatch-color" style="background:#B2926D"></div>
+        <div class="swatch-info"><div class="swatch-name">Plaster Light</div><div class="swatch-hex">#B2926D</div><span class="copy-hint">Click to copy</span></div>
+      </button>
+      <button class="swatch" data-hex="#FAF6F3">
+        <div class="swatch-color" style="background:#FAF6F3;border-bottom:1px solid #EAE2D8"></div>
+        <div class="swatch-info"><div class="swatch-name">Cotton Ivory</div><div class="swatch-hex">#FAF6F3</div><span class="copy-hint">Click to copy</span></div>
+      </button>
+      <button class="swatch" data-hex="#8C5E3C">
+        <div class="swatch-color" style="background:#8C5E3C"></div>
+        <div class="swatch-info"><div class="swatch-name">Terracotta</div><div class="swatch-hex">#8C5E3C</div><span class="copy-hint">Click to copy</span></div>
+      </button>
+      <button class="swatch" data-hex="#2A221C">
+        <div class="swatch-color" style="background:#2A221C"></div>
+        <div class="swatch-info"><div class="swatch-name">Espresso Ink</div><div class="swatch-hex">#2A221C</div><span class="copy-hint">Click to copy</span></div>
       </button>
     </div>
-  </header>
 
-  <!-- MAIN SEAMLESS 1400PX BEHANCE ARTBOARD STACK -->
-  <main class="behance-stack">
-
-    <!-- ================================================================
-         ARTBOARD 01 — FULL-BLEED BOTANICAL PLASTER HERO COVER (#A78762)
-    ================================================================= -->
-    <section
-      id="artboard-01"
-      class="plaster-surface stucco-grain min-h-[820px] sm:min-h-[920px] text-creamMark flex flex-col justify-between px-6 sm:px-14 lg:px-20 pt-24 pb-10 overflow-hidden"
-    >
-      <!-- Sunlight angle overlay -->
-      <div class="plaster-sun pointer-events-none absolute inset-0 z-0"></div>
-      <!-- 4-Corner Embossed Botanical Relief Overlay -->
-      <svg class="botanical-overlay pointer-events-none absolute inset-0 w-full h-full opacity-95 z-0" preserveAspectRatio="xMidYMid slice">
-        <use href="#botanical-frame-4corner" />
-      </svg>
-
-      <!-- Subtle Corner Meta -->
-      <div class="relative z-10 flex flex-wrap justify-between items-center gap-3 border-b border-creamMark/25 pb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-creamMark/85">
-        <span>CASE STUDY · 01</span>
-        <span>AHMEDABAD, INDIA · 2023</span>
-      </div>
-
-      <!-- Centerpiece Cream Ivory B. Monogram -->
-      <div class="relative z-10 my-auto py-16 flex flex-col items-center text-center">
-        <svg class="w-[175px] sm:w-[225px] md:w-[255px] h-auto text-creamMark mb-8 drop-shadow-[0_14px_32px_rgba(42,34,28,0.28)]">
-          <use href="#mark-b" />
-        </svg>
-        <h1 class="font-sans font-light text-2xl sm:text-4xl md:text-[38px] tracking-[0.34em] uppercase text-creamMark pl-[0.34em]">
-          THE LETTER BA
-        </h1>
-        <div class="w-12 h-[1px] bg-creamMark/60 my-4"></div>
-        <p class="font-sans font-light text-[11px] sm:text-xs tracking-[0.38em] uppercase text-creamMark/90 pl-[0.38em]">
-          INTERIOR STYLING
-        </p>
-      </div>
-
-      <!-- Bottom Meta + Sunlight Toggle -->
-      <div class="relative z-10 flex flex-wrap justify-between items-center gap-4 border-t border-creamMark/25 pt-5 font-mono text-[10px] uppercase tracking-[0.18em]">
-        <div class="flex flex-wrap gap-5 text-creamMark/85">
-          <span>CLIENT · BATUL MODI</span>
-          <span>DESIGN · IDRISH BHATIA</span>
+    <div class="specimen-row">
+      <div class="surface-specimen plaster-surface">
+        <svg class="emboss-svg-layer" aria-hidden="true"><use href="#embossed-branches"/></svg>
+        <div class="tile-top plaster-content"><span>Surface Specimen</span><span>Limewash Relief</span></div>
+        <div class="plaster-content" style="text-align:center">
+          <svg style="width:92px;color:var(--cream)" aria-hidden="true"><use href="#mark-b"/></svg>
         </div>
-        <div class="flex items-center gap-1.5 hide-in-export">
-          <button onclick="setSun('morning', this)" class="sun-btn px-2.5 py-1 border border-creamMark bg-creamMark text-espresso cursor-pointer">Morning</button>
-          <button onclick="setSun('golden', this)" class="sun-btn px-2.5 py-1 border border-creamMark/40 text-creamMark hover:border-creamMark cursor-pointer">Golden</button>
-          <button onclick="setSun('relief', this)" class="sun-btn px-2.5 py-1 border border-creamMark/40 text-creamMark hover:border-creamMark cursor-pointer">Plaster Relief</button>
+        <div class="tile-top plaster-content"><span>4-Corner Emboss</span><span>#A78762 Base</span></div>
+      </div>
+
+      <div class="type-specimen">
+        <div class="type-row">
+          <div class="type-meta">Display Serif · Cormorant Garamond</div>
+          <div style="font-family:var(--font-serif);font-size:40px;line-height:1.1">Quiet rooms, thoughtfully <em>composed</em>.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">Interface &amp; Body · DM Sans</div>
+          <div style="font-family:var(--font-sans);font-size:17px;line-height:1.55;color:#463B32">Clean geometric clarity for editorial notes, captions, and client proposals across print and mobile screens.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">Metadata &amp; Index · IBM Plex Mono</div>
+          <div style="font-family:var(--font-mono);font-size:13px;letter-spacing:0.08em;color:var(--terracotta)">01 · AHMEDABAD, GUJARAT · 2023</div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ================================================================
-         ARTBOARD 02 — PROJECT OVERVIEW & NARRATIVE (#FAF6F3)
-    ================================================================= -->
-    <section id="artboard-02" class="bg-ivory stucco-grain text-espresso px-6 sm:px-14 lg:px-20 py-24 lg:py-32 border-b border-espresso/10">
-      <div class="flex justify-between items-baseline border-b border-espresso/15 pb-4 mb-16">
-        <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-terracotta">02 / Project Overview</span>
-        <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-espresso/50">Ahmedabad, Gujarat</span>
+  <!-- =========================================================
+       ARTBOARD 07 — FULL-BLEED EMBOSSED RELIEF INTERLUDE
+       ========================================================= -->
+  <section class="board interlude plaster-surface">
+    <svg class="emboss-svg-layer" aria-hidden="true"><use href="#embossed-branches"/></svg>
+    <div class="plaster-content">
+      <h2>Tactile by design, <em>calm</em> at every touchpoint.</h2>
+      <p>Embossed Botanical Plaster · Signature Brand Surface</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ARTBOARD 08 — PRINT & TACTILE APPLICATIONS
+       ========================================================= -->
+  <section class="board print-board" id="print">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">05 · Applications</span>
+        <h2 class="section-title">Print &amp; tactile touchpoints.</h2>
       </div>
+    </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start mb-16">
-        <div class="lg:col-span-6">
-          <h2 class="font-serif font-light text-4xl sm:text-6xl leading-[1.06] text-espresso">
-            A quiet mark for rooms shaped by detail.
-          </h2>
-        </div>
-        <div class="lg:col-span-6 space-y-5 text-[15.5px] leading-[1.82] text-espresso/80">
-          <p>
-            <strong>The Letter BA</strong> is the interior styling practice of Batul Modi in Ahmedabad. The identity needed to feel calm, tactile, and personal—a signature comfortable on a styling proposal, a small sourcing card, or a circular Instagram profile.
-          </p>
-          <p>
-            Pairing an upright English <strong>B</strong> with the single dot from beneath the Arabic letter <strong>bā' (ب)</strong> created a natural East–West bridge. Set against warm sand plaster framed by four-corner embossed leaf branches, the system lets styled interiors remain the focal point.
-          </p>
-        </div>
-      </div>
+    <div class="app-tabs" role="tablist">
+      <button class="pill-btn active" data-app="booklet">Styling Booklet</button>
+      <button class="pill-btn" data-app="cards">Visiting Cards</button>
+      <button class="pill-btn" data-app="sourcing">Live Sourcing Card</button>
+      <button class="pill-btn" data-app="folder">Proposal Folder</button>
+    </div>
 
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 border-t border-espresso/15 pt-8 font-mono text-xs">
-        <div><span class="block text-[9.5px] uppercase tracking-[0.18em] text-terracotta mb-1.5">Brand</span><span>The Letter BA</span></div>
-        <div><span class="block text-[9.5px] uppercase tracking-[0.18em] text-terracotta mb-1.5">Discipline</span><span>Interior Styling</span></div>
-        <div><span class="block text-[9.5px] uppercase tracking-[0.18em] text-terracotta mb-1.5">Location</span><span>Ahmedabad, Gujarat</span></div>
-        <div><span class="block text-[9.5px] uppercase tracking-[0.18em] text-terracotta mb-1.5">Scope</span><span>2023 · Identity &amp; Feed</span></div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         ARTBOARD 03 — PULL-QUOTE STATEMENT (#F4ECE4)
-    ================================================================= -->
-    <section class="bg-paper stucco-grain text-espresso px-6 sm:px-14 lg:px-20 py-20 lg:py-28 border-b border-espresso/10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-8">
-          <p class="font-serif italic font-light text-5xl sm:text-7xl lg:text-[84px] leading-[1.02] text-espresso">
-            A room, down to the last detail<span class="text-terracotta">.</span>
-          </p>
-        </div>
-        <div class="lg:col-span-4 flex lg:justify-end">
-          <svg class="w-40 sm:w-52 text-sand"><use href="#mark-b" /></svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         ARTBOARD 04 — CONCEPT DERIVATION TRIPTYCH + NUQTA FUSION LAB
-    ================================================================= -->
-    <section id="artboard-04" class="bg-ivory stucco-grain text-espresso px-6 sm:px-14 lg:px-20 py-20 lg:py-28 border-b border-espresso/10">
-      <div class="flex flex-wrap justify-between items-baseline gap-4 border-b border-espresso/15 pb-4 mb-12">
-        <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-terracotta">04 / Concept Derivation &amp; Fusion Lab</span>
-        <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-espresso/50">ب → B.</span>
-      </div>
-
-      <!-- 3 Square Sand Plaster Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 mb-14">
-        <div>
-          <div class="plaster-surface stucco-grain aspect-square flex items-center justify-center p-12 shadow-[0_18px_42px_rgba(42,34,28,0.14)] overflow-hidden">
-            <svg class="w-[70%] text-creamMark relative z-10"><use href="#mark-ba" /></svg>
+    <!-- Booklet -->
+    <div class="app-panel active" id="panel-booklet">
+      <div class="booklet-stage">
+        <div class="booklet-spread">
+          <div class="booklet-page booklet-left">
+            <svg style="width:165px;color:var(--terracotta)" aria-hidden="true"><use href="#mark-b"/></svg>
           </div>
-          <div class="pt-4">
-            <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-terracotta mb-1">01 · Root: Arabic bā' ب</div>
-            <p class="text-sm text-espresso/75">The single square nuqta beneath the curved bowl inspires the signature dot.</p>
-          </div>
-        </div>
-
-        <div>
-          <div class="plaster-surface stucco-grain aspect-square flex items-center justify-center p-12 shadow-[0_18px_42px_rgba(42,34,28,0.14)] overflow-hidden">
-            <svg class="w-[62%] text-creamMark relative z-10"><use href="#mark-b" /></svg>
-          </div>
-          <div class="pt-4">
-            <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-terracotta mb-1">02 · Signature: B. Monogram</div>
-            <p class="text-sm text-espresso/75">Placed at the lower right of B, the dot softens and reads as a quiet full stop.</p>
-          </div>
-        </div>
-
-        <div>
-          <div class="plaster-surface stucco-grain aspect-square relative overflow-hidden shadow-[0_18px_42px_rgba(42,34,28,0.14)]">
-            <svg class="botanical-overlay absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
-              <use href="#botanical-frame-4corner" />
-            </svg>
-          </div>
-          <div class="pt-4">
-            <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-terracotta mb-1">03 · Surface: 4-Corner Plaster</div>
-            <p class="text-sm text-espresso/75">Embossed leaf branches arch inward from every corner while the center stays calm.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive Nuqta Fusion Slider -->
-      <div class="border border-espresso/15 bg-paper p-6 sm:p-10">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-7 hide-in-export">
-          <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-terracotta">Interactive Nuqta Fusion Lab</div>
-          <div class="flex items-center gap-3 w-full md:w-72">
-            <span class="font-mono text-xs text-espresso/60">ب</span>
-            <input id="fusion-slider" type="range" min="0" max="100" value="0" oninput="setFusion(this.value)" class="sand-range flex-1" />
-            <span class="font-mono text-xs text-espresso font-medium">B.</span>
-          </div>
-        </div>
-
-        <div class="plaster-surface stucco-grain h-[280px] sm:h-[320px] flex items-center justify-center relative overflow-hidden">
-          <svg viewBox="0 0 600 320" class="absolute inset-0 w-full h-full pointer-events-none">
-            <path d="M298,225 Q348,256 378,222" fill="none" stroke="#F8E8D2" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="5 5" />
-          </svg>
-          <svg id="origin-ba" viewBox="0 0 353 220.5" class="w-44 sm:w-52 text-creamMark transition-all duration-300">
-            <use href="#mark-ba-body" />
-          </svg>
-          <svg id="origin-b" viewBox="0 0 311.2 355.8" class="w-36 sm:w-44 text-creamMark absolute opacity-0 transition-all duration-300">
-            <use href="#mark-b-stem" />
-          </svg>
-          <div id="origin-dot" class="absolute w-4 h-4 sm:w-5 sm:h-5 bg-creamMark shadow-md" style="left: calc(50% - 10px); top: calc(50% + 52px); border-radius: 0px;"></div>
-          <div id="origin-caption" class="absolute bottom-4 left-1/2 -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.18em] text-creamMark/90 whitespace-nowrap">
-            0% · Arabic bā' with square nuqta
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         ARTBOARD 05 — GEOMETRIC CONSTRUCTION GRID (#FFFFFF)
-    ================================================================= -->
-    <section id="artboard-05" class="drafting-bg text-espresso px-6 sm:px-14 lg:px-20 py-20 lg:py-28 border-b border-espresso/10">
-      <div class="flex flex-wrap justify-between items-end gap-4 border-b border-espresso/15 pb-4 mb-10">
-        <div>
-          <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-terracotta block mb-1">05 / Geometric Construction Grid</span>
-          <h2 class="font-serif font-light text-3xl sm:text-5xl">Proportional Architecture</h2>
-        </div>
-        <div class="flex flex-wrap gap-2 hide-in-export font-mono text-[10px] uppercase">
-          <button onclick="toggleGrid('g-lines', this)" class="px-3 py-1.5 border border-espresso bg-espresso text-ivory cursor-pointer">Grid Lines</button>
-          <button onclick="toggleGrid('g-arcs', this)" class="px-3 py-1.5 border border-espresso bg-espresso text-ivory cursor-pointer">Optical Arcs</button>
-          <button onclick="toggleGrid('g-ratios', this)" class="px-3 py-1.5 border border-espresso bg-espresso text-ivory cursor-pointer">Measured Ratios</button>
-        </div>
-      </div>
-
-      <div class="bg-ivory/75 border border-sand/30 p-8 sm:p-14 flex items-center justify-center min-h-[420px]">
-        <svg viewBox="-64 -38 440 436" class="w-full max-w-[440px] h-auto overflow-visible">
-          <g id="g-lines" stroke="#987A56" stroke-opacity="0.35" stroke-width="0.9">
-            <line x1="-26" y1="12.2" x2="336" y2="12.2" />
-            <line x1="-26" y1="343.6" x2="336" y2="343.6" />
-            <line x1="12.5" y1="-16" x2="12.5" y2="372" />
-            <line x1="40.2" y1="-16" x2="40.2" y2="372" />
-            <line x1="73.6" y1="-16" x2="73.6" y2="372" />
-            <line x1="273.5" y1="-16" x2="273.5" y2="372" />
-            <line x1="299.3" y1="-16" x2="299.3" y2="372" />
-          </g>
-          <g id="g-arcs" fill="none" stroke="#8C5E3C" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="5 5">
-            <circle cx="164" cy="245" r="98" />
-            <circle cx="152" cy="88" r="76" />
-          </g>
-          <use href="#mark-b" class="text-espresso/80" x="0" y="0" width="311.2" height="355.8" />
-          <g id="g-ratios" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#8C5E3C">
-            <line x1="-34" y1="12.2" x2="-34" y2="343.6" stroke="#8C5E3C" stroke-width="1" />
-            <text x="-48" y="182" text-anchor="middle" transform="rotate(-90 -48 182)">≈14x</text>
-            <line x1="40.2" y1="366" x2="73.6" y2="366" stroke="#8C5E3C" stroke-width="1" />
-            <text x="56.9" y="384" text-anchor="middle">≈1.5x</text>
-            <line x1="273.5" y1="366" x2="299.3" y2="366" stroke="#8C5E3C" stroke-width="1" />
-            <text x="286.4" y="384" text-anchor="middle">x</text>
-          </g>
-        </svg>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         ARTBOARD 06 — MATERIAL & CHROMATIC SYSTEM (#FAF6F3)
-    ================================================================= -->
-    <section id="artboard-06" class="bg-ivory stucco-grain text-espresso px-6 sm:px-14 lg:px-20 py-20 lg:py-28 border-b border-espresso/10">
-      <div class="flex flex-wrap justify-between items-baseline gap-4 border-b border-espresso/15 pb-4 mb-12">
-        <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-terracotta">06 / Material &amp; Chromatic System</span>
-        <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-espresso/50">Click any swatch to copy Hex</span>
-      </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-12">
-        <button onclick="copyHex('#A78762', 'Botanical Sand')" class="text-left border border-espresso/15 bg-white hover:-translate-y-1 transition cursor-pointer flex flex-col">
-          <div class="h-36 bg-[#A78762]"></div>
-          <div class="p-3.5 space-y-1"><div class="font-serif text-base">Botanical Sand</div><div class="font-mono text-[10px] text-terracotta">#A78762</div><div class="font-mono text-[8.5px] text-espresso/55">Primary Plaster</div></div>
-        </button>
-        <button onclick="copyHex('#987A56', 'Deboss Shadow')" class="text-left border border-espresso/15 bg-white hover:-translate-y-1 transition cursor-pointer flex flex-col">
-          <div class="h-36 bg-[#987A56]"></div>
-          <div class="p-3.5 space-y-1"><div class="font-serif text-base">Deboss Shadow</div><div class="font-mono text-[10px] text-terracotta">#987A56</div><div class="font-mono text-[8.5px] text-espresso/55">Relief Depth</div></div>
-        </button>
-        <button onclick="copyHex('#B2926D', 'Plaster Light')" class="text-left border border-espresso/15 bg-white hover:-translate-y-1 transition cursor-pointer flex flex-col">
-          <div class="h-36 bg-[#B2926D]"></div>
-          <div class="p-3.5 space-y-1"><div class="font-serif text-base">Plaster Light</div><div class="font-mono text-[10px] text-terracotta">#B2926D</div><div class="font-mono text-[8.5px] text-espresso/55">Bevel Highlight</div></div>
-        </button>
-        <button onclick="copyHex('#FAF6F3', 'Cotton Ivory')" class="text-left border border-espresso/15 bg-white hover:-translate-y-1 transition cursor-pointer flex flex-col">
-          <div class="h-36 bg-[#FAF6F3] border-b border-espresso/10"></div>
-          <div class="p-3.5 space-y-1"><div class="font-serif text-base">Cotton Ivory</div><div class="font-mono text-[10px] text-terracotta">#FAF6F3</div><div class="font-mono text-[8.5px] text-espresso/55">Print Stock</div></div>
-        </button>
-        <button onclick="copyHex('#8C5E3C', 'Terracotta')" class="text-left border border-espresso/15 bg-white hover:-translate-y-1 transition cursor-pointer flex flex-col">
-          <div class="h-36 bg-[#8C5E3C]"></div>
-          <div class="p-3.5 space-y-1"><div class="font-serif text-base">Terracotta</div><div class="font-mono text-[10px] text-terracotta">#8C5E3C</div><div class="font-mono text-[8.5px] text-espresso/55">Editorial Accent</div></div>
-        </button>
-        <button onclick="copyHex('#2A221C', 'Espresso Ink')" class="text-left border border-espresso/15 bg-white hover:-translate-y-1 transition cursor-pointer flex flex-col">
-          <div class="h-36 bg-[#2A221C]"></div>
-          <div class="p-3.5 space-y-1"><div class="font-serif text-base">Espresso Ink</div><div class="font-mono text-[10px] text-terracotta">#2A221C</div><div class="font-mono text-[8.5px] text-espresso/55">Primary Ink</div></div>
-        </button>
-      </div>
-
-      <!-- Typography Specimen -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 border-t border-espresso/15 pt-10">
-        <div class="bg-paper p-6 border border-espresso/10">
-          <div class="font-mono text-[9.5px] uppercase tracking-[0.2em] text-terracotta mb-2">Display Serif</div>
-          <div class="font-serif text-3xl text-espresso mb-1">Cormorant Garamond</div>
-          <p class="font-serif italic text-base text-espresso/70">A room, down to the last detail.</p>
-        </div>
-        <div class="bg-paper p-6 border border-espresso/10">
-          <div class="font-mono text-[9.5px] uppercase tracking-[0.2em] text-terracotta mb-2">Editorial Sans</div>
-          <div class="font-sans font-medium text-2xl text-espresso mb-1">DM Sans</div>
-          <p class="font-sans text-xs tracking-[0.24em] uppercase text-espresso/70">THE LETTER BA · INTERIOR STYLING</p>
-        </div>
-        <div class="bg-paper p-6 border border-espresso/10">
-          <div class="font-mono text-[9.5px] uppercase tracking-[0.2em] text-terracotta mb-2">Technical Spec</div>
-          <div class="font-mono text-xl text-espresso mb-1">IBM Plex Mono</div>
-          <p class="font-mono text-xs text-espresso/70">#A78762 · ≈14x · 2023</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         ARTBOARD 07 — FULL-BLEED BOTANICAL RELIEF INTERLUDE
-    ================================================================= -->
-    <section class="plaster-surface stucco-grain min-h-[420px] sm:min-h-[500px] flex items-center justify-center px-6 sm:px-14 py-20 overflow-hidden text-creamMark text-center">
-      <svg class="botanical-overlay pointer-events-none absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
-        <use href="#botanical-frame-4corner" />
-      </svg>
-      <p class="relative z-10 font-serif italic font-light text-3xl sm:text-5xl lg:text-[54px] max-w-3xl leading-[1.16] drop-shadow-[0_4px_24px_rgba(42,34,28,0.28)]">
-        “Tactile by design, calm at every touchpoint.”
-      </p>
-    </section>
-
-    <!-- ================================================================
-         ARTBOARD 08 — INTERACTIVE PRINT & STATIONERY MOCKUPS (4 TABS)
-    ================================================================= -->
-    <section id="artboard-08" class="bg-charcoal text-creamMark px-6 sm:px-14 lg:px-20 py-24 lg:py-32 border-b border-creamMark/10">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-creamMark/15 pb-5 mb-12">
-        <div>
-          <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-sandLight block mb-2">08 / Print &amp; Stationery Suite</span>
-          <h2 class="font-serif font-light text-4xl sm:text-6xl">Paper, plaster <em class="italic text-sandLight">&amp; restraint.</em></h2>
-        </div>
-        <div class="flex flex-wrap gap-2 hide-in-export font-mono text-[10px] uppercase">
-          <button onclick="showPrintTab('booklet', this)" class="print-tab bg-sand text-ivory font-medium px-3.5 py-1.5 cursor-pointer">01 Booklet</button>
-          <button onclick="showPrintTab('vcards', this)" class="print-tab border border-creamMark/25 text-creamMark/75 hover:border-sandLight px-3.5 py-1.5 cursor-pointer">02 Visiting Cards</button>
-          <button onclick="showPrintTab('sourcing', this)" class="print-tab border border-creamMark/25 text-creamMark/75 hover:border-sandLight px-3.5 py-1.5 cursor-pointer">03 Sourcing Card</button>
-          <button onclick="showPrintTab('folder', this)" class="print-tab border border-creamMark/25 text-creamMark/75 hover:border-sandLight px-3.5 py-1.5 cursor-pointer">04 Proposal Folder</button>
-        </div>
-      </div>
-
-      <!-- Tab 1: Open Styling Booklet Spread -->
-      <div id="pt-booklet" class="print-panel">
-        <div class="max-w-[1040px] mx-auto aspect-[16/10] bg-ivory text-espresso grid grid-cols-2 relative overflow-hidden shadow-[0_42px_95px_rgba(0,0,0,0.65)]">
-          <div class="absolute inset-0 spine-crease pointer-events-none z-20"></div>
-          <div class="p-8 sm:p-14 flex flex-col justify-between">
-            <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-espresso/50">The Letter BA · 2023</span>
-            <div class="space-y-4">
-              <svg class="w-16 sm:w-20 text-espresso"><use href="#mark-b" /></svg>
-              <div>
-                <div class="font-sans text-xs sm:text-sm tracking-[0.28em] uppercase">The Letter BA</div>
-                <div class="font-sans text-[9px] tracking-[0.34em] uppercase text-espresso/60 mt-1">Interior Styling</div>
-              </div>
-            </div>
-          </div>
-          <div class="relative overflow-hidden bg-paper">
-            <svg class="w-[116%] text-terracotta absolute -top-[10%] -right-[14%]"><use href="#mark-b" /></svg>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 2: Two-sided Visiting Cards -->
-      <div id="pt-vcards" class="print-panel hidden">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-[920px] mx-auto">
-          <div class="plaster-surface stucco-grain aspect-[1.72/1] flex items-center justify-center relative overflow-hidden shadow-2xl">
-            <svg class="botanical-overlay absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice"><use href="#botanical-frame-4corner" /></svg>
-            <svg class="w-20 text-creamMark relative z-10"><use href="#mark-b" /></svg>
-          </div>
-          <div class="bg-ivory text-espresso aspect-[1.72/1] p-9 sm:p-10 flex flex-col justify-between shadow-2xl">
+          <div class="booklet-page">
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted)">Client Dossier · 01</div>
             <div>
-              <div class="font-serif text-2xl sm:text-3xl">Batul Modi</div>
-              <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-terracotta mt-1">Styling | Art | Curator</div>
+              <div style="font-family:var(--font-serif);font-size:32px;line-height:1.12;margin-bottom:12px">Material &amp; Room Direction</div>
+              <p style="font-size:13px;line-height:1.65;color:#5B4F45">Curated limewash tones, linen drapery, travertine surfaces, and brass accents assembled for residence styling in Ahmedabad.</p>
             </div>
-            <div class="font-mono text-[10px] text-espresso/65 flex justify-between border-t border-espresso/15 pt-4">
-              <span>@_theletter_ba</span>
-              <span>Ahmedabad, Gujarat</span>
-            </div>
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.12em;color:var(--terracotta)">THE LETTER BA · BATUL MODI</div>
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- Tab 3: Live Editable Sourcing Card -->
-      <div id="pt-sourcing" class="print-panel hidden">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center max-w-[1040px] mx-auto">
-          <div class="lg:col-span-5 space-y-4 hide-in-export">
-            <input id="src-room" type="text" value="Master Suite — Terracotta Plaster" oninput="updateSourcing()" class="w-full bg-white/5 border border-creamMark/20 px-3.5 py-2 text-sm text-creamMark focus:outline-none focus:border-sandLight" />
-            <input id="src-note" type="text" value="Block-print cotton quilt paired with arched limewash wall." oninput="updateSourcing()" class="w-full bg-white/5 border border-creamMark/20 px-3.5 py-2 text-sm text-creamMark focus:outline-none focus:border-sandLight" />
-            <input id="src-ref" type="text" value="REF #TLB-2023-12" oninput="updateSourcing()" class="w-full bg-white/5 border border-creamMark/20 px-3.5 py-2 font-mono text-xs text-creamMark focus:outline-none focus:border-sandLight" />
-          </div>
-          <div class="lg:col-span-7 flex justify-center">
-            <div class="w-full max-w-[520px] aspect-[1.68/1] bg-ivory text-espresso p-9 sm:p-11 flex flex-col justify-between shadow-2xl">
-              <div class="flex justify-between items-start">
-                <svg class="w-11 text-terracotta"><use href="#mark-b" /></svg>
-                <span id="src-ref-out" class="font-mono text-[9.5px] uppercase tracking-[0.2em] text-espresso/55">REF #TLB-2023-12</span>
-              </div>
-              <div>
-                <div id="src-room-out" class="font-serif text-2xl sm:text-3xl leading-tight">Master Suite — Terracotta Plaster</div>
-                <div id="src-note-out" class="text-xs text-espresso/70 mt-2">Block-print cotton quilt paired with arched limewash wall.</div>
-              </div>
-            </div>
-          </div>
+    <!-- Visiting Cards -->
+    <div class="app-panel" id="panel-cards">
+      <div class="cards-stage">
+        <div class="vc vc-front plaster-surface">
+          <svg class="emboss-svg-layer" aria-hidden="true"><use href="#embossed-branches"/></svg>
+          <svg class="plaster-content" style="width:76px;color:var(--cream)" aria-hidden="true"><use href="#mark-b"/></svg>
         </div>
-      </div>
-
-      <!-- Tab 4: Foil-Stamped Proposal Folder -->
-      <div id="pt-folder" class="print-panel hidden">
-        <div class="max-w-[380px] mx-auto plaster-surface stucco-grain aspect-[3/4] flex flex-col items-center justify-center p-10 relative overflow-hidden shadow-2xl">
-          <svg class="botanical-overlay absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice"><use href="#botanical-frame-4corner" /></svg>
-          <svg class="w-24 text-creamMark relative z-10 mb-5"><use href="#mark-b" /></svg>
-          <div class="relative z-10 font-sans text-xs tracking-[0.32em] uppercase text-creamMark">The Letter BA</div>
-          <div class="relative z-10 font-mono text-[9px] tracking-[0.24em] uppercase text-creamMark/80 mt-2">Client Proposal</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         ARTBOARD 09 — UPDATED LIVE INSTAGRAM SHOWCASE (@_theletter_ba)
-    ================================================================= -->
-    <section id="artboard-09" class="bg-[#1B1511] text-creamMark px-6 sm:px-14 lg:px-20 py-24 lg:py-32 border-b border-creamMark/10">
-      <div class="flex flex-wrap justify-between items-baseline gap-4 border-b border-creamMark/15 pb-4 mb-14">
-        <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-sandLight">09 / Updated Instagram Showcase</span>
-        <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-creamMark/55">@_theletter_ba · 13 Posts · 818 Followers</span>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <!-- Left: iPhone 16 Pro Frame with EXACT updated profile data -->
-        <div class="lg:col-span-5 flex justify-center">
-          <div class="w-[336px] bg-[#0F0C0A] rounded-[46px] p-3 border border-creamMark/15 shadow-[0_32px_80px_rgba(0,0,0,0.65)]">
-            <div class="bg-white text-[#14110F] rounded-[36px] overflow-hidden">
-              <!-- Dynamic Island + Status -->
-              <div class="px-6 pt-3 pb-2 flex justify-between items-center text-[11px] font-semibold">
-                <span>9:50</span>
-                <div class="w-20 h-5 bg-[#0F0C0A] rounded-full"></div>
-                <span>5G</span>
-              </div>
-              <!-- Header -->
-              <div class="px-4 py-2 flex items-center justify-between text-sm font-semibold">
-                <span class="text-lg">‹</span>
-                <span>_theletter_ba</span>
-                <span class="text-espresso/40">•••</span>
-              </div>
-              <!-- Avatar + Exact Updated Stats -->
-              <div class="px-4 py-2 flex items-center gap-4">
-                <div class="w-16 h-16 rounded-full plaster-surface flex items-center justify-center p-3 shrink-0 overflow-hidden ring-2 ring-paper relative">
-                  <svg class="botanical-overlay absolute inset-0 w-full h-full opacity-80" preserveAspectRatio="xMidYMid slice"><use href="#botanical-frame-4corner" /></svg>
-                  <svg class="w-full text-creamMark relative z-10"><use href="#mark-b" /></svg>
-                </div>
-                <div class="flex-1 grid grid-cols-3 text-center">
-                  <div><div class="font-semibold text-sm">13</div><div class="text-[10px] text-espresso/60">posts</div></div>
-                  <div><div class="font-semibold text-sm">818</div><div class="text-[10px] text-espresso/60">followers</div></div>
-                  <div><div class="font-semibold text-sm">238</div><div class="text-[10px] text-espresso/60">following</div></div>
-                </div>
-              </div>
-              <!-- Bio + Mutuals -->
-              <div class="px-4 pb-2.5 text-[11px] leading-snug">
-                <div class="font-semibold">Batul Modi</div>
-                <div class="text-espresso/80">Styling | Art | Curator</div>
-                <div class="text-[10px] text-espresso/60 mt-1">Followed by <strong class="text-[#14110F]">batul_tahermodi</strong>, <strong class="text-[#14110F]">ibrahim.jinia</strong> + 54 more</div>
-              </div>
-              <!-- Exact Action Buttons -->
-              <div class="px-4 pb-3 grid grid-cols-2 gap-2 text-[11px] font-semibold">
-                <div class="bg-[#EFEFEF] py-1.5 rounded-md text-center">Following ▾</div>
-                <div class="bg-[#EFEFEF] py-1.5 rounded-md text-center">Message</div>
-              </div>
-              <!-- 6 Exact Story Highlights -->
-              <div class="px-3 pb-3 flex justify-between text-center text-[8.5px] text-espresso/80 gap-1 overflow-hidden">
-                <div class="w-11 shrink-0"><div class="w-11 h-11 rounded-full bg-[#2E2A26] mx-auto mb-1 border border-[#D4C5B4]"></div>Din-Din</div>
-                <div class="w-11 shrink-0"><div class="w-11 h-11 rounded-full bg-[#A78762] mx-auto mb-1 flex items-center justify-center text-white text-xs border border-[#D4C5B4]">✨</div>✨</div>
-                <div class="w-11 shrink-0"><div class="w-11 h-11 rounded-full bg-[#E8DFD4] mx-auto mb-1 border border-[#D4C5B4]"></div>Beds!</div>
-                <div class="w-11 shrink-0"><div class="w-11 h-11 rounded-full bg-[#3A4750] mx-auto mb-1 border border-[#D4C5B4]"></div>Style Stori…</div>
-                <div class="w-11 shrink-0"><div class="w-11 h-11 rounded-full bg-[#B59B82] mx-auto mb-1 border border-[#D4C5B4]"></div>Notions 3/2</div>
-                <div class="w-11 shrink-0"><div class="w-11 h-11 rounded-full bg-[#5C4938] mx-auto mb-1 border border-[#D4C5B4]"></div>Office ✨</div>
-              </div>
-
-              <!-- 3×2 Clean Instagram Grid (NO DM badge!) -->
-              <div id="ig-phone-grid" class="grid grid-cols-3 gap-[2px] bg-white pt-1"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Interactive 3×2 Editorial Room Cards -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="flex flex-wrap justify-between items-end gap-3">
+        <div class="vc vc-back">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
             <div>
-              <h3 class="font-serif text-3xl sm:text-4xl text-creamMark">Curated 3×2 Grid Rhythm</h3>
-              <p class="text-sm text-creamMark/70 mt-1">Click any room tile to inspect styling notes, or swap in your own post photos.</p>
+              <div style="font-family:var(--font-serif);font-size:26px;font-weight:500">Batul Modi</div>
+              <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--terracotta);margin-top:3px">Founder &amp; Interior Stylist</div>
             </div>
-            <label class="border border-sandLight/50 text-sandLight hover:bg-sandLight hover:text-charcoal px-3 py-1.5 rounded-full font-mono text-[9.5px] uppercase tracking-wider transition cursor-pointer hide-in-export">
-              Upload Post Photos
-              <input type="file" accept="image/*" multiple class="hidden" onchange="uploadIgPosts(event)" />
-            </label>
+            <svg style="width:28px;color:var(--espresso)" aria-hidden="true"><use href="#mark-b"/></svg>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:11px;line-height:1.7;color:var(--muted)">
+            @_theletter_ba<br>
+            Ahmedabad, Gujarat · India
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Sourcing Card -->
+    <div class="app-panel" id="panel-sourcing">
+      <div class="sourcing-wrap">
+        <div class="sourcing-card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--terracotta)" id="scRoomOut">Living Lounge</span>
+            <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--muted)" id="scDateOut">December 2023</span>
+          </div>
+          <div style="font-family:var(--font-serif);font-size:34px;line-height:1.12;color:var(--espresso)" id="scPieceOut">Hand-knotted wool rug in warm oat</div>
+          <p style="font-size:14.5px;line-height:1.68;color:#52463C" id="scNoteOut">Selected to soften the travertine flooring and echo the sand plaster wall tone across the east elevation.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--rule)">
+            <span style="font-family:var(--font-serif);font-size:18px;letter-spacing:0.12em">THE LETTER BA</span>
+            <svg style="width:24px;color:var(--espresso)" aria-hidden="true"><use href="#mark-b"/></svg>
+          </div>
+        </div>
+
+        <div class="sourcing-editor">
+          <label>Room Name<input type="text" id="scRoomIn" value="Living Lounge"></label>
+          <label>Curated Piece<input type="text" id="scPieceIn" value="Hand-knotted wool rug in warm oat"></label>
+          <label>Styling Note<textarea rows="3" id="scNoteIn">Selected to soften the travertine flooring and echo the sand plaster wall tone across the east elevation.</textarea></label>
+          <label>Date<input type="text" id="scDateIn" value="December 2023"></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Proposal Folder -->
+    <div class="app-panel" id="panel-folder">
+      <div class="folder-stage">
+        <div class="folder plaster-surface">
+          <svg class="emboss-svg-layer" aria-hidden="true"><use href="#embossed-branches"/></svg>
+          <div class="tile-top plaster-content"><span>Styling Proposal</span><span>Ahmedabad · 2023</span></div>
+          <div class="plaster-content" style="text-align:center">
+            <svg style="width:128px;color:var(--cream);margin-bottom:18px" aria-hidden="true"><use href="#mark-b"/></svg>
+            <div style="font-family:var(--font-serif);font-size:28px;letter-spacing:0.22em">THE LETTER BA</div>
+          </div>
+          <div class="tile-top plaster-content"><span>Batul Modi</span><span>Interior Styling</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ARTBOARD 09 — DIGITAL IDENTITY (@_theletter_ba)
+       NO FOLLOWERS, NO FOLLOWING, NO POST COUNTS, NO MUTUALS
+       ========================================================= -->
+  <section class="board digital-board" id="feed">
+    <div class="digital-grid">
+      <!-- Left: iPhone 16 Pro Mockup -->
+      <div class="iphone">
+        <div class="iphone-screen">
+          <div class="ios-status">
+            <span>9:41</span>
+            <div class="dynamic-island"></div>
+            <span>5G</span>
           </div>
 
-          <div id="ig-editorial-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-        </div>
-      </div>
-    </section>
+          <div class="ig-header">
+            <span>@_theletter_ba</span>
+            <span>···</span>
+          </div>
 
-    <!-- ================================================================
-         ARTBOARD 10 — BRAND MARKS & USAGE RULES (#FAF6F3)
-    ================================================================= -->
-    <section id="artboard-10" class="bg-ivory stucco-grain text-espresso px-6 sm:px-14 lg:px-20 py-20 lg:py-28 border-b border-espresso/10">
-      <div class="flex justify-between items-baseline border-b border-espresso/15 pb-4 mb-12">
-        <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-terracotta">10 / Brand Marks &amp; Usage Rules</span>
-        <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-espresso/50">System Guidelines</span>
-      </div>
+          <!-- Clean profile row: embossed avatar + stacked name/handle/bio -->
+          <div class="ig-profile-clean">
+            <div class="ig-avatar plaster-surface">
+              <svg class="emboss-svg-layer" aria-hidden="true"><use href="#embossed-branches"/></svg>
+              <svg class="plaster-content" style="width:34px;color:var(--cream)" aria-hidden="true"><use href="#mark-b"/></svg>
+            </div>
+            <div class="ig-identity">
+              <div class="ig-name">Batul Modi</div>
+              <div class="ig-handle">@_theletter_ba</div>
+              <div class="ig-tagline">Styling | Art | Curator</div>
+            </div>
+          </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-        <div class="bg-white border border-espresso/15 aspect-[4/3] flex flex-col items-center justify-center p-8 text-center">
-          <svg class="w-16 text-espresso mb-4"><use href="#mark-b" /></svg>
-          <div class="font-mono text-[9.5px] uppercase tracking-[0.18em] text-espresso/60">Espresso on Ivory</div>
-        </div>
-        <div class="plaster-surface stucco-grain aspect-[4/3] flex flex-col items-center justify-center p-8 text-center overflow-hidden">
-          <svg class="botanical-overlay absolute inset-0 w-full h-full opacity-85" preserveAspectRatio="xMidYMid slice"><use href="#botanical-frame-4corner" /></svg>
-          <svg class="w-16 text-creamMark relative z-10 mb-4"><use href="#mark-b" /></svg>
-          <div class="font-mono text-[9.5px] uppercase tracking-[0.18em] text-creamMark/90 relative z-10">Ivory on Sand Plaster</div>
-        </div>
-        <div class="bg-charcoal aspect-[4/3] flex flex-col items-center justify-center p-8 text-center">
-          <svg class="w-16 text-creamMark mb-4"><use href="#mark-b" /></svg>
-          <div class="font-mono text-[9.5px] uppercase tracking-[0.18em] text-creamMark/70">Cream on Charcoal</div>
-        </div>
-      </div>
+          <div class="ig-actions">
+            <button class="ig-btn primary" type="button">Message</button>
+            <button class="ig-btn" type="button">Contact</button>
+          </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="border border-espresso/15 bg-paper p-6">
-          <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-terracotta mb-2">01 · Clear Space</div>
-          <p class="text-sm text-espresso/80 leading-relaxed">Maintain at least <strong>2x</strong> (two dot diameters) of open margin around all four sides of the monogram.</p>
-        </div>
-        <div class="border border-espresso/15 bg-paper p-6">
-          <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-terracotta mb-2">02 · Botanical Framing</div>
-          <p class="text-sm text-espresso/80 leading-relaxed">Always keep the embossed 4-corner leaf branches framing the outer edges—never overlapping the <strong>B.</strong></p>
-        </div>
-        <div class="border border-espresso/15 bg-paper p-6">
-          <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-terracotta mb-2">03 · Small-Scale Rule</div>
-          <p class="text-sm text-espresso/80 leading-relaxed">Below <strong>120px</strong> width, display the standalone <strong>B.</strong> mark without the tracked wordmark subtitle.</p>
-        </div>
-      </div>
-    </section>
+          <div class="ig-highlights">
+            <div class="hl-item"><div class="hl-ring"><div class="hl-inner" style="background:#DFD0BC">🍽</div></div><span class="hl-label">Din-Din</span></div>
+            <div class="hl-item"><div class="hl-ring"><div class="hl-inner" style="background:#EFE6DA">✨</div></div><span class="hl-label">✨</span></div>
+            <div class="hl-item"><div class="hl-ring"><div class="hl-inner" style="background:#CBB8A1">🛏</div></div><span class="hl-label">Beds!</span></div>
+            <div class="hl-item"><div class="hl-ring"><div class="hl-inner" style="background:#D8C4AC">📖</div></div><span class="hl-label">Style Stori…</span></div>
+            <div class="hl-item"><div class="hl-ring"><div class="hl-inner" style="background:#E3D5C3">🌿</div></div><span class="hl-label">Notions 3/2</span></div>
+            <div class="hl-item"><div class="hl-ring"><div class="hl-inner" style="background:#CFC1B0">🕯</div></div><span class="hl-label">Office ✨</span></div>
+          </div>
 
-    <!-- ================================================================
-         ARTBOARD 11 — FULL-BLEED COLOPHON FINALE (#A78762)
-    ================================================================= -->
-    <section class="plaster-surface stucco-grain text-creamMark px-6 sm:px-14 lg:px-20 pt-24 pb-12 text-center relative overflow-hidden">
-      <svg class="botanical-overlay pointer-events-none absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice">
-        <use href="#botanical-frame-4corner" />
-      </svg>
+          <div class="ig-tabs">
+            <div class="ig-tab active">▦</div>
+            <div class="ig-tab">▷</div>
+            <div class="ig-tab">⊡</div>
+          </div>
 
-      <div class="relative z-10 max-w-2xl mx-auto py-16">
-        <svg class="w-20 mx-auto text-creamMark mb-8 drop-shadow-md"><use href="#mark-b" /></svg>
-        <h2 class="font-serif italic font-light text-4xl sm:text-6xl mb-6">
-          Thank you for exploring The Letter BA.
-        </h2>
-        <div class="w-12 h-[1px] bg-creamMark/60 mx-auto mb-8"></div>
-        <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-creamMark/90 space-y-1.5">
-          <div>Brand Identity · Idrish Bhatia</div>
-          <div>+91-9428902460 · bhatia.idrish@gmail.com</div>
-          <div class="text-creamMark/75 text-[10px]">Ahmedabad, Gujarat · 2023</div>
+          <div class="ig-grid">
+            <button class="ig-post" style="background:linear-gradient(145deg,#B8A187,#8E765B)" data-title="Linen Lounge" data-desc="Layered raw linen cushions and soft afternoon light over warm sand plaster walls.">
+              <span class="ig-post-label">Linen Lounge</span>
+            </button>
+            <button class="ig-post" style="background:linear-gradient(145deg,#9E6B49,#6F482F)" data-title="The Room" data-desc="A terracotta-toned bedroom reel balancing quiet drapery with warm walnut joinery.">
+              <span class="reel-badge">▷</span>
+              <span class="ig-post-label">“The Room”</span>
+            </button>
+            <button class="ig-post" style="background:linear-gradient(145deg,#5D6E61,#3C493F)" data-title="Style!" data-desc="Green marble vanity study paired with brushed brass hardware and ceramic vessels.">
+              <span class="ig-post-label">“Style!”</span>
+            </button>
+            <button class="ig-post" style="background:linear-gradient(145deg,#7A604B,#4D3B2E)" data-title="Framed Suite" data-desc="Cocoa-bordered bedroom framing balanced symmetry, reading sconces, and pressed cotton.">
+              <span class="ig-post-label">Framed Suite</span>
+            </button>
+            <button class="ig-post" style="background:linear-gradient(145deg,#A95E3E,#753D26)" data-title="Velvet Corner" data-desc="Rust velvet sofa styled beside sculptural travertine side tables and botanical stems.">
+              <span class="ig-post-label">Velvet Corner</span>
+            </button>
+            <button class="ig-post" style="background:linear-gradient(145deg,#8F7C68,#5E4F40)" data-title="Door of Frame" data-desc="Dining room vignette framed through a slim timber doorway toward morning light.">
+              <span class="ig-post-label">Door of Frame</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <footer class="relative z-10 border-t border-creamMark/25 pt-5 mt-8 flex flex-wrap justify-between items-center gap-4 font-mono text-[10px] uppercase tracking-[0.18em] text-creamMark/80">
-        <span>© 2023–2026 The Letter BA</span>
-        <a href="#artboard-01" class="hover:text-white transition">Back to Top ↑</a>
-      </footer>
-    </section>
+      <!-- Right: Editorial Copy & 3 Clean Spec Rows -->
+      <div class="digital-copy">
+        <span class="eyebrow">06 · Digital Identity</span>
+        <h2>A calm, gallery-first presence for <em>@_theletter_ba</em>.</h2>
+        <p>The Instagram profile strips away visual clutter so the embossed monogram avatar and warm interior styling photography lead the frame. Every highlight cover and grid post stays anchored inside the limewash sand, terracotta, and espresso palette.</p>
 
-  </main>
-
-  <!-- Lightbox Modal for IG Posts -->
-  <div id="ig-modal" class="fixed inset-0 z-[110] bg-charcoal/80 backdrop-blur-sm hidden items-center justify-center p-6" onclick="closeIg()">
-    <div class="bg-ivory text-espresso max-w-md w-full p-8 border border-espresso/15 shadow-2xl" onclick="event.stopPropagation()">
-      <div class="flex justify-between items-center mb-3">
-        <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-terracotta">@_theletter_ba</span>
-        <span id="ig-modal-hex" class="font-mono text-[10px] px-2 py-0.5 border border-espresso/15"></span>
+        <div class="spec-list">
+          <div class="spec-row">
+            <div class="k">Profile</div>
+            <div class="v">Batul Modi · <strong>@_theletter_ba</strong><br>Styling | Art | Curator</div>
+          </div>
+          <div class="spec-row">
+            <div class="k">Avatar Mark</div>
+            <div class="v">Cream ivory <strong>B.</strong> monogram centred on embossed sand plaster (`#A78762`) framed by 4-corner botanical branches.</div>
+          </div>
+          <div class="spec-row">
+            <div class="k">Highlights</div>
+            <div class="v">Din-Din · ✨ · Beds! · Style Stori… · Notions 3/2 · Office ✨</div>
+          </div>
+        </div>
       </div>
-      <h3 id="ig-modal-title" class="font-serif text-3xl text-espresso mb-2"></h3>
-      <p id="ig-modal-note" class="text-sm text-espresso/80 leading-relaxed mb-6"></p>
-      <button onclick="closeIg()" class="font-mono text-[10px] uppercase tracking-[0.16em] border border-espresso/25 px-4 py-2 hover:border-terracotta cursor-pointer">Close</button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ARTBOARD 10 — IDENTITY GUIDELINES & LOCKUPS
+       ========================================================= -->
+  <section class="board rules-board" id="rules">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">07 · Usage Guidelines</span>
+        <h2 class="section-title">Approved lockups &amp; clear space.</h2>
+      </div>
+    </div>
+
+    <div class="lockup-grid">
+      <div class="lockup-card light">
+        <div class="lockup-label">Primary · Espresso on Ivory</div>
+        <div class="lockup-center">
+          <svg style="width:74px;color:var(--espresso)" aria-hidden="true"><use href="#mark-b"/></svg>
+          <span style="font-family:var(--font-serif);font-size:15px;letter-spacing:0.22em">THE LETTER BA</span>
+        </div>
+        <div class="lockup-label">#2A221C on #FAF6F3</div>
+      </div>
+
+      <div class="lockup-card plaster-surface" style="color:var(--cream);border-color:transparent">
+        <svg class="emboss-svg-layer" aria-hidden="true"><use href="#embossed-branches"/></svg>
+        <div class="lockup-label plaster-content">Signature · Ivory on Plaster</div>
+        <div class="lockup-center plaster-content">
+          <svg style="width:74px;color:var(--cream)" aria-hidden="true"><use href="#mark-b"/></svg>
+          <span style="font-family:var(--font-serif);font-size:15px;letter-spacing:0.22em">THE LETTER BA</span>
+        </div>
+        <div class="lockup-label plaster-content">#F8E8D2 on #A78762</div>
+      </div>
+
+      <div class="lockup-card dark">
+        <div class="lockup-label">Monochrome · Cream on Charcoal</div>
+        <div class="lockup-center">
+          <svg style="width:74px;color:var(--cream)" aria-hidden="true"><use href="#mark-b"/></svg>
+          <span style="font-family:var(--font-serif);font-size:15px;letter-spacing:0.22em">THE LETTER BA</span>
+        </div>
+        <div class="lockup-label">#F8E8D2 on #1B1511</div>
+      </div>
+    </div>
+
+    <div class="rules-grid">
+      <div class="rule-item">
+        <div class="num">RULE 01</div>
+        <h3>2x Minimum Clear Space</h3>
+        <p>Maintain a minimum quiet margin equal to twice the diameter of the full stop (`2x`) on all sides of the monogram so the mark always breathes.</p>
+      </div>
+      <div class="rule-item">
+        <div class="num">RULE 02</div>
+        <h3>4-Corner Botanical Framing</h3>
+        <p>Embossed botanical branches sweep strictly inward from the corners, keeping the central sand plaster field calm and unobstructed behind the cream `B.` mark.</p>
+      </div>
+      <div class="rule-item">
+        <div class="num">RULE 03</div>
+        <h3>Standalone Icon Below 120px</h3>
+        <p>At avatars, favicons, and printed seals smaller than 120px wide, drop the wordmark and deploy the standalone <strong>B.</strong> monogram for crisp legibility.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ARTBOARD 11 — FINALE COLOPHON
+       ========================================================= -->
+  <section class="board finale plaster-surface">
+    <svg class="emboss-svg-layer" aria-hidden="true"><use href="#embossed-branches"/></svg>
+    <div></div>
+    <div class="finale-center plaster-content">
+      <svg style="width:130px;color:var(--cream)" aria-hidden="true"><use href="#mark-b"/></svg>
+      <h2>Thank you for exploring The Letter BA.</h2>
+    </div>
+    <div class="colophon-strip plaster-content">
+      <span>Brand Identity · Idrish Bhatia</span>
+      <span>|</span>
+      <span>+91-9428902460 · bhatia.idrish@gmail.com</span>
+      <span>|</span>
+      <span>Ahmedabad, Gujarat · 2023</span>
+    </div>
+  </section>
+
+</main>
+
+<!-- Lightbox Modal for Instagram Posts -->
+<div class="modal-backdrop" id="postModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-art" id="modalArt"></div>
+    <div class="modal-body">
+      <h3 id="modalTitle">Post</h3>
+      <p id="modalDesc"></p>
+      <button class="pill-btn active" id="closeModalBtn" type="button">Close</button>
     </div>
   </div>
+</div>
 
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[130] bg-charcoal text-creamMark border border-sandLight/50 px-5 py-2 rounded-full font-mono text-[10px] uppercase tracking-[0.14em] opacity-0 pointer-events-none transition-all duration-300 translate-y-3 shadow-xl">
-    Copied
-  </div>
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>
-    // =========================================================================
-    // 1. LIVE LOGO.JPG UPLOAD SWAP (updates every plaster surface simultaneously)
-    // =========================================================================
-    function loadCustomPlasterBg(e) {
-      const file = e.target.files[0];
-      if (!file || !file.type.startsWith('image/')) return;
-      const r = new FileReader();
-      r.onload = (ev) => {
-        document.querySelectorAll('.plaster-surface').forEach(el => {
-          el.style.backgroundImage = `url('${ev.target.result}')`;
-        });
-        document.querySelectorAll('.botanical-overlay').forEach(el => {
-          el.style.opacity = '0';
-        });
-        showToast('Applied custom Logo.jpg background');
-      };
-      r.readAsDataURL(file);
-    }
+<script>
+  // Toast helper
+  const toastEl = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
 
-    // Sunlight Angle Toggle
-    function setSun(mode, btn) {
-      const r = document.documentElement.style;
-      if (mode === 'morning') r.setProperty('--sun-overlay', 'linear-gradient(135deg, rgba(248,232,210,0.16) 0%, transparent 48%, rgba(42,34,28,0.14) 100%)');
-      else if (mode === 'golden') r.setProperty('--sun-overlay', 'linear-gradient(120deg, rgba(255,216,160,0.24) 0%, transparent 45%, rgba(42,34,28,0.28) 100%)');
-      else r.setProperty('--sun-overlay', 'linear-gradient(180deg, rgba(248,232,210,0.04) 0%, rgba(42,34,28,0.08) 100%)');
-      document.querySelectorAll('.sun-btn').forEach(b => {
-        b.className = 'sun-btn px-2.5 py-1 border border-creamMark/40 text-creamMark hover:border-creamMark cursor-pointer';
-      });
-      btn.className = 'sun-btn px-2.5 py-1 border border-creamMark bg-creamMark text-espresso cursor-pointer';
-    }
-
-    // =========================================================================
-    // 2. NUQTA FUSION LAB
-    // =========================================================================
-    function setFusion(val) {
-      const v = Number(val);
-      const t = v / 100;
-      document.getElementById('origin-ba').style.opacity = String(Math.max(0, 1 - t * 1.3));
-      document.getElementById('origin-b').style.opacity = String(Math.max(0, (t - 0.15) * 1.25));
-      const dot = document.getElementById('origin-dot');
-      dot.style.left = `calc(50% + ${-10 + t * 88}px)`;
-      dot.style.top = `calc(50% + ${52 - Math.sin(t * Math.PI) * 12 + t * 4}px)`;
-      dot.style.borderRadius = `${t * 999}px`;
-      const cap = document.getElementById('origin-caption');
-      if (v < 35) cap.textContent = `${v}% · Arabic bā' with square nuqta`;
-      else if (v < 75) cap.textContent = `${v}% · Nuqta gliding along the arc`;
-      else cap.textContent = `${v}% · Finished B. signature`;
-    }
-
-    // Drafting Grid Toggles
-    function toggleGrid(id, btn) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const hidden = el.style.display === 'none';
-      el.style.display = hidden ? '' : 'none';
-      btn.classList.toggle('bg-espresso', hidden);
-      btn.classList.toggle('text-ivory', hidden);
-    }
-
-    // Print Tabs
-    function showPrintTab(name, btn) {
-      document.querySelectorAll('.print-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById('pt-' + name).classList.remove('hidden');
-      document.querySelectorAll('.print-tab').forEach(b => {
-        b.className = 'print-tab border border-creamMark/25 text-creamMark/75 hover:border-sandLight px-3.5 py-1.5 cursor-pointer';
-      });
-      btn.className = 'print-tab bg-sand text-ivory font-medium px-3.5 py-1.5 cursor-pointer';
-    }
-    function updateSourcing() {
-      document.getElementById('src-room-out').textContent = document.getElementById('src-room').value || 'Room Title';
-      document.getElementById('src-note-out').textContent = document.getElementById('src-note').value || '';
-      document.getElementById('src-ref-out').textContent = document.getElementById('src-ref').value || 'REF #TLB-2023';
-    }
-
-    // =========================================================================
-    // 3. EXACT 3×2 INSTAGRAM GRID (@_theletter_ba — NO DM BADGE)
-    // =========================================================================
-    const IG_POSTS = [
-      {
-        title: 'Linen Lounge',
-        type: 'Carousel',
-        hex: '#9F8463',
-        note: 'Sheer white drapery, curved cream sofas, dark sculptural coffee table, and woven jute rug.',
-        art: `<svg viewBox="0 0 120 120" class="w-full h-full"><rect width="120" height="120" fill="#9F8463"/><rect x="0" y="0" width="120" height="58" fill="#E8E1D7" opacity="0.88"/><line x1="20" y1="0" x2="20" y2="58" stroke="#C9BFA9"/><line x1="45" y1="0" x2="45" y2="58" stroke="#C9BFA9"/><line x1="75" y1="0" x2="75" y2="58" stroke="#C9BFA9"/><line x1="100" y1="0" x2="100" y2="58" stroke="#C9BFA9"/><path d="M8,76 Q60,54 112,76 L112,92 L8,92 Z" fill="#EFE6DA"/><ellipse cx="60" cy="94" rx="28" ry="8" fill="#2A221C"/><rect x="14" y="102" width="92" height="14" fill="#B69D7E" opacity="0.8"/></svg>`
-      },
-      {
-        title: '“The Room”',
-        type: 'Reel',
-        hex: '#C78F75',
-        note: 'Arched plaster bedroom wall, tufted white headboard, block-print quilt, and crisp white serif overlay.',
-        art: `<svg viewBox="0 0 120 120" class="w-full h-full"><rect width="120" height="120" fill="#C78F75"/><path d="M22,74 L22,30 A38,38 0 0,1 98,30 L98,74 Z" fill="#B87D62"/><rect x="14" y="64" width="92" height="26" rx="4" fill="#F6EFE7"/><rect x="10" y="84" width="100" height="36" fill="#E8DDD0"/><rect x="26" y="72" width="22" height="12" rx="2" fill="#8C5E3C"/><text x="60" y="42" text-anchor="middle" fill="#FFFFFF" font-family="Cormorant Garamond, serif" font-size="14" font-weight="600">The Room</text></svg>`
-      },
-      {
-        title: '“Style!” Vanity',
-        type: 'Carousel',
-        hex: '#9D9385',
-        note: 'Green-veined marble vanity, brass-framed mirror, warm ambient lighting, and white serif overlay.',
-        art: `<svg viewBox="0 0 120 120" class="w-full h-full"><rect width="120" height="120" fill="#9D9385"/><rect x="24" y="14" width="72" height="62" rx="2" fill="#D5CCC0" stroke="#A78762" stroke-width="3"/><rect x="0" y="82" width="120" height="38" fill="#5D7466"/><line x1="12" y1="88" x2="108" y2="112" stroke="#D5DFD8" stroke-opacity="0.4" stroke-width="1.5"/><text x="60" y="54" text-anchor="middle" fill="#FFFFFF" font-family="Cormorant Garamond, serif" font-size="14" font-weight="600">Style!</text></svg>`
-      },
-      {
-        title: 'Framed Suite',
-        type: 'Post',
-        hex: '#654226',
-        note: 'Cocoa brown gallery border framing a styled bedroom with black-and-white geometric wall art.',
-        art: `<svg viewBox="0 0 120 120" class="w-full h-full"><rect width="120" height="120" fill="#654226"/><rect x="12" y="10" width="96" height="58" fill="#EFEAE2"/><rect x="44" y="18" width="32" height="24" fill="#2A221C"/><rect x="48" y="22" width="24" height="16" fill="#FAF6F3"/><path d="M52,36 L68,24" stroke="#2A221C" stroke-width="2"/><rect x="24" y="48" width="72" height="20" fill="#B68B61"/><rect x="42" y="76" width="36" height="28" fill="#EFEAE2" opacity="0.9"/></svg>`
-      },
-      {
-        title: 'Velvet Corner',
-        type: 'Carousel',
-        hex: '#C0A893',
-        note: 'Sheer curtains, burnt-rust velvet sofa with ikat cushions, ivory boucle chair, and indoor greenery.',
-        art: `<svg viewBox="0 0 120 120" class="w-full h-full"><rect width="120" height="120" fill="#C0A893"/><rect x="0" y="0" width="120" height="54" fill="#F2ECE4" opacity="0.88"/><rect x="34" y="64" width="72" height="34" rx="4" fill="#7D4130"/><rect x="44" y="66" width="14" height="14" rx="2" fill="#E8D7C5"/><rect x="8" y="68" width="28" height="30" rx="5" fill="#EFE8DE"/><circle cx="22" cy="48" r="12" fill="#5B7352" opacity="0.8"/></svg>`
-      },
-      {
-        title: 'Door of Frame',
-        type: 'Post',
-        hex: '#7A7370',
-        note: 'Minimalist leaning monochrome art by timber dining table & branches — clean, zero floating badges.',
-        art: `<svg viewBox="0 0 120 120" class="w-full h-full"><rect width="120" height="120" fill="#7A7370"/><rect x="18" y="26" width="38" height="54" fill="#D8D2CB" stroke="#5A5350" stroke-width="2"/><rect x="52" y="72" width="60" height="8" fill="#6E4E34"/><rect x="64" y="80" width="5" height="34" fill="#5A3E28"/><text x="60" y="48" text-anchor="middle" fill="#FAF6F3" font-family="Cormorant Garamond, serif" font-size="10.5">Door of Frame…</text></svg>`
-      }
-    ];
-
-    function renderIgGrid() {
-      const phoneGrid = document.getElementById('ig-phone-grid');
-      const cardsGrid = document.getElementById('ig-editorial-cards');
-
-      phoneGrid.innerHTML = IG_POSTS.map((p, i) => `
-        <button onclick="openIg(${i})" class="aspect-square relative overflow-hidden cursor-pointer group">
-          <div id="ig-tile-${i}" class="w-full h-full">${p.art}</div>
-          <span class="absolute top-1.5 right-1.5 w-3 h-3 rounded-sm bg-black/35 text-white text-[7px] flex items-center justify-center">${p.type === 'Reel' ? '▶' : p.type === 'Carousel' ? '⧉' : ''}</span>
-        </button>`).join('');
-
-      cardsGrid.innerHTML = IG_POSTS.map((p, i) => `
-        <button onclick="openIg(${i})" class="text-left bg-white/[0.04] border border-creamMark/15 hover:border-sandLight p-4 transition cursor-pointer flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="font-mono text-[9.5px] uppercase tracking-wider text-sandLight">0${i + 1} · ${p.type}</span>
-              <span class="w-3.5 h-3.5 rounded-full border border-creamMark/25" style="background-color:${p.hex}"></span>
-            </div>
-            <div class="font-serif text-xl text-creamMark mb-1">${p.title}</div>
-            <p class="text-[11px] text-creamMark/65 leading-relaxed">${p.note}</p>
-          </div>
-          <div class="font-mono text-[9px] text-creamMark/45 mt-3">${p.hex}</div>
-        </button>`).join('');
-    }
-    renderIgGrid();
-
-    function uploadIgPosts(e) {
-      const files = Array.from(e.target.files).slice(0, 6);
-      files.forEach((file, idx) => {
-        if (!file.type.startsWith('image/')) return;
-        const r = new FileReader();
-        r.onload = (ev) => {
-          const el = document.getElementById(`ig-tile-${idx}`);
-          if (el) el.innerHTML = `<img src="${ev.target.result}" class="w-full h-full object-cover" alt="${IG_POSTS[idx].title}" />`;
-        };
-        r.readAsDataURL(file);
-      });
-      if (files.length) showToast(`Loaded ${files.length} custom post image(s)`);
-    }
-
-    function openIg(idx) {
-      const p = IG_POSTS[idx];
-      document.getElementById('ig-modal-title').textContent = p.title;
-      document.getElementById('ig-modal-note').textContent = p.note;
-      const hex = document.getElementById('ig-modal-hex');
-      hex.textContent = p.hex;
-      hex.style.backgroundColor = p.hex;
-      hex.style.color = '#FFFFFF';
-      const m = document.getElementById('ig-modal');
-      m.classList.remove('hidden'); m.classList.add('flex');
-    }
-    function closeIg() {
-      const m = document.getElementById('ig-modal');
-      m.classList.add('hidden'); m.classList.remove('flex');
-    }
-
-    // Clean Export Mode + Esc
-    function toggleCleanExport() { document.body.classList.toggle('clean-export'); }
-    window.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        if (document.body.classList.contains('clean-export')) toggleCleanExport();
-        closeIg();
-      }
+  // Hero lighting toggle
+  const heroBoard = document.getElementById('heroBoard');
+  document.querySelectorAll('.hero-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.hero-toggle button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      heroBoard.classList.toggle('sunlit-mode', btn.dataset.light === 'sunlit');
     });
+  });
 
-    // Toast & Copy
-    let toastTimer;
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none'), 2200);
-    }
-    function copyHex(hex, name) {
+  // Clean Export Mode
+  document.getElementById('toggleExportBtn').addEventListener('click', () => {
+    document.body.classList.add('export-mode');
+  });
+  document.getElementById('exitExportBtn').addEventListener('click', () => {
+    document.body.classList.remove('export-mode');
+  });
+
+  // Nuqta Fusion Lab Slider
+  const slider = document.getElementById('fusionSlider');
+  const fusionBa = document.getElementById('fusionBa');
+  const fusionB = document.getElementById('fusionB');
+  const fusionDot = document.getElementById('fusionDot');
+
+  function updateFusion() {
+    const t = slider.value / 100;
+    fusionBa.style.opacity = String(1 - t);
+    fusionBa.style.transform = `translateY(${t * -10}px) scale(${1 - t * 0.08})`;
+    fusionB.style.opacity = String(t);
+    fusionB.style.transform = `scale(${0.92 + t * 0.08})`;
+
+    // Square nuqta slides from below centre to the right-hand full stop position and rounds into a circle
+    const tx = -50 + t * 320;
+    const ty = (1 - t) * 230 + t * 235;
+    fusionDot.style.borderRadius = `${t * 50}%`;
+    fusionDot.style.transform = `translate(${tx}%, ${ty}%) scale(${1 - t * 0.12})`;
+  }
+  slider.addEventListener('input', updateFusion);
+  updateFusion();
+
+  // Construction Grid toggles
+  const draftingCanvas = document.getElementById('draftingCanvas');
+  document.querySelectorAll('.grid-controls button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.classList.toggle('active');
+      const layer = btn.dataset.layer;
+      draftingCanvas.classList.toggle(`hide-${layer}`, !btn.classList.contains('active'));
+    });
+  });
+
+  // Copy colour swatches (using execCommand for iFrame compatibility)
+  document.querySelectorAll('.swatch').forEach(sw => {
+    sw.addEventListener('click', () => {
+      const hex = sw.dataset.hex;
       const ta = document.createElement('textarea');
-      ta.value = hex; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); showToast(`Copied ${hex} — ${name}`); } catch (e) {}
+      ta.value = hex;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
       document.body.removeChild(ta);
-    }
-
-    // Scroll Progress
-    window.addEventListener('scroll', () => {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      document.getElementById('scroll-progress').style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+      showToast(`Copied ${hex}`);
     });
-  </script>
+  });
+
+  // Applications tabs
+  document.querySelectorAll('.app-tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.app-tabs button').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.app-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(`panel-${btn.dataset.app}`).classList.add('active');
+    });
+  });
+
+  // Live Sourcing Card bindings
+  const bindings = [
+    ['scRoomIn', 'scRoomOut'],
+    ['scPieceIn', 'scPieceOut'],
+    ['scNoteIn', 'scNoteOut'],
+    ['scDateIn', 'scDateOut']
+  ];
+  bindings.forEach(([inId, outId]) => {
+    document.getElementById(inId).addEventListener('input', e => {
+      document.getElementById(outId).textContent = e.target.value;
+    });
+  });
+
+  // Instagram post lightbox modal
+  const postModal = document.getElementById('postModal');
+  const modalArt = document.getElementById('modalArt');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+
+  document.querySelectorAll('.ig-post').forEach(post => {
+    post.addEventListener('click', () => {
+      modalArt.style.background = post.style.background;
+      modalArt.textContent = post.dataset.title;
+      modalTitle.textContent = post.dataset.title;
+      modalDesc.textContent = post.dataset.desc;
+      postModal.classList.add('open');
+    });
+  });
+
+  document.getElementById('closeModalBtn').addEventListener('click', () => postModal.classList.remove('open'));
+  postModal.addEventListener('click', e => {
+    if (e.target === postModal) postModal.classList.remove('open');
+  });
+</script>
 </body>
 </html>
